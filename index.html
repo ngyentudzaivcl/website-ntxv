@@ -1,0 +1,1871 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='version.json';</script>
+  <script src="./site-config.js"></script>
+  <script src="./site-config-runtime.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #06050f;
+    }
+
+    .nav-dropdown-item:hover {
+      transform: translateY(-1px) scale(1.015);
+    }
+
+    .app-wrapper {
+      opacity: 1;
+    }
+
+    body > #vipMusicPlayer:first-of-type:not(:last-of-type) {
+      display: none !important;
+    }
+
+    #vipChatToggle,
+    #vipChatPanel {
+      display: none !important;
+    }
+  </style>
+<link rel="stylesheet" href="style.css?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV DZAII • Nguyễn Trường Tú | Developer &amp; Designer</title>
+  <meta name="description" content="NTXV DZAII - Nguyễn Trường Tú. Developer Cheats, UI/UX Designer, Animation. Dịch vụ thiết kế, cheat game, tăng follow mạng xã hội uy tín tại TP.HCM.">
+  <meta name="keywords" content="NTXV, DZAII, Nguyen Truong Tu, Developer, Designer, Free Fire cheat, boost follow, UI UX">
+  <meta property="og:title" content="NTXV DZAII • Nguyễn Trường Tú">
+  <meta property="og:description" content="Developer Cheats • UI/UX Designer • Animation 🎨">
+  <meta property="og:image" content="avt.avif">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" type="image/png" href="avt.avif">
+  <link rel="apple-touch-icon" href="avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- ── UPDATED: Thêm Fraunces (logo) + JetBrains Mono (mono text) từ A.html ── -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&family=Fraunces:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- ── END UPDATED ── -->
+  <link rel="stylesheet" href="index7.css?v=20260406-direct">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="h-full">
+
+<!-- ── UPDATED: Cinematic Loading Screen from A.html ── -->
+<div id="loadingScreen">
+  <!-- Corner brackets -->
+  <div class="ls-corner tl"></div>
+  <div class="ls-corner tr"></div>
+  <div class="ls-corner bl"></div>
+  <div class="ls-corner br"></div>
+  <!-- Logo -->
+  <div class="ls-logo">NTXV</div>
+  <!-- Subtitle -->
+  <div class="ls-sub">Đang khởi động...</div>
+  <!-- Progress bar -->
+  <div class="ls-bar-wrap">
+    <div class="ls-bar-fill" id="lsBarFill"></div>
+  </div>
+  <!-- Percent -->
+  <div class="ls-percent" id="lsPercent">0%</div>
+</div>
+<!-- ── END UPDATED ── -->
+
+
+
+<!-- ====== SCROLL PROGRESS BAR ====== -->
+<div id="scrollProgress"></div>
+
+<!-- ====== TOAST CONTAINER ====== -->
+<div id="toastContainer"></div>
+
+<!-- VIP CURSOR -->
+<div id="vipCursorOuter"></div>
+
+<!-- VIP MUSIC PLAYER -->
+<!-- ══ VIP MUSIC PLAYER (collapsed icon → hover expand) ══ -->
+<div id="vipMusicPlayer">
+  <!-- Collapsed icon bubble -->
+  <div id="vmpIconBubble">
+    <span id="vmpBubbleIcon"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V7.5l9-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="18" cy="16" r="2.5"/></svg></span>
+
+  </div>
+  <!-- Expanded panel -->
+  <div id="vmpPanel">
+    <!-- Track row -->
+    <div class="vmp-top">
+      <div class="vmp-art" id="vmpArt"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V7.5l9-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="18" cy="16" r="2.5"/></svg></div>
+      <div class="vmp-info">
+        <div class="vmp-title" id="vmpTitle">Black Myth: Wukong OST</div>
+        <div class="vmp-artist" id="vmpArtist">Game Science • Epic Score</div>
+      </div>
+    </div>
+    <!-- Controls + wave indicator -->
+    <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+      <button class="vmp-btn" onclick="vmpPrev()" title="Bài trước"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM10 12l8-6v12z"/></svg></button>
+      <button class="vmp-btn vmp-play-btn" id="vmpPlayBtn" onclick="vmpTogglePlay()" title="Phát/Dừng"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button>
+      <button class="vmp-btn" onclick="vmpNext()" title="Bài tiếp"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8 6-8 6z"/></svg></button>
+      <div class="vmp-waves paused" id="vmpWaves" style="margin-left:4px;">
+        <div class="vmp-wave-bar"></div><div class="vmp-wave-bar"></div>
+        <div class="vmp-wave-bar"></div><div class="vmp-wave-bar"></div>
+        <div class="vmp-wave-bar"></div>
+      </div>
+    </div>
+    <!-- Volume -->
+    <div class="vmp-volume-row">
+      <span class="vmp-vol-icon" id="vmpVolIconEl"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 9.5a4 4 0 010 5"/></svg></span>
+      <input type="range" class="vmp-vol-slider" id="vmpVolSlider" min="0" max="100" value="30" oninput="vmpSetVolume(this.value)">
+      <span class="vmp-vol-icon" id="vmpVolLabel">30%</span>
+    </div>
+  </div>
+</div>
+
+<!-- vipMarqueeWrapper removed  •  marquee is injected directly after nav -->
+
+<!-- ====== ANNOUNCEMENT POPUP ====== -->
+<div id="v3AnnounceModal" role="dialog" aria-modal="true" aria-label="Thông báo">
+  <div class="v3-announce">
+    <div class="v3-announce-inner">
+      <div class="v3-announce-header">
+        <div class="v3-announce-title" id="v3AnnTitle">Dịch Vụ Nổi Bật</div>
+        <button class="v3-announce-close" onclick="v3CloseAnnounce()" aria-label="Đóng">✕</button>
+      </div>
+      <a class="v3-announce-img" id="v3AnnImg" href="/tang-tuong-tac/" target="_blank" rel="noopener" onclick="v3CloseAnnounce()" style="cursor:pointer;display:block;position:relative;overflow:hidden;text-decoration:none;" title="Xem dịch vụ MXH">
+        <img src="TANG TUONC TAC.webp" alt="Dịch vụ MXH" style="width:100%;height:100%;object-fit:cover;object-position:center 65%;border-radius:inherit;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);" onerror="this.style.display='none';this.parentElement.innerHTML+='🎯';">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,transparent 55%);border-radius:inherit;opacity:0;transition:opacity 0.3s ease;display:flex;align-items:flex-end;padding:14px 16px;" class="v3-img-overlay">
+          <span style="color:white;font-size:13px;font-weight:700;letter-spacing:0.5px;"> Xem chi tiết →</span>
+        </div>
+      </a>
+      <div class="v3-announce-items">
+        <div class="v3-announce-badge">
+          <span id="v3Ann1">Dịch vụ tích xanh uy tín, hỗ trợ tối ưu hồ sơ và tăng độ tin cậy cho thương hiệu.</span>
+        </div>
+        <div class="v3-announce-badge">
+          <span id="v3Ann2">Dịch vụ tăng tương tác đa nền tảng với follow, like, view và comment theo nhu cầu.</span>
+        </div>
+      </div>
+      <div class="v3-announce-footer">
+        <button class="v3-announce-btn-primary" onclick="v3CloseAnnounce();window.open('/tang-tuong-tac/','_blank','noopener');" id="v3AnnBtn">
+          Xem dịch vụ
+        </button>
+        <button class="v3-announce-btn-secondary" onclick="v3CloseAnnounce()">
+          Đóng
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ====== AUDIO ====== -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="1.opus" type="audio/mpeg">
+</audio>
+
+<!-- musicControl removed -->
+
+<!-- fps removed -->
+
+<!-- clock widget removed -->
+
+<!-- weather widget removed -->
+
+<!-- mood widget removed -->
+
+<!-- mini stats pill removed -->
+
+<!-- ====== PAGE TRANSITION ====== -->
+<div id="pageTransition"></div>
+
+<!-- ====== BACK TO TOP ====== -->
+<button id="backToTop" title="Lên đầu trang">↑</button>
+
+<!-- PAY NOW BUTTON - hidden (moved to nav), kept for JS compatibility -->
+<div id="payNowContainer" style="display:none!important;">
+  <button id="payNowBtn">
+    <span class="pulse-ring"></span>
+    <span class="pn-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></span>
+    <span class="pn-label" data-vi="THANH TOÁN NGAY" data-en="PAY NOW">THANH TOÁN NGAY</span>
+  </button>
+</div>
+
+<!-- ====== PAY NOW POPUP ====== -->
+<div id="payNowPopup" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="pnBox">
+    <button class="pnClose" onclick="document.getElementById('payNowPopup').classList.remove('show')">✕</button>
+    <h3 data-pay="title"><span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg><span>THANH TOÁN</span></span></h3>
+    <p class="pnSub" data-pay="sub">Quét mã QR để thanh toán</p>
+    <div class="pnQrWrap">
+      <img src="qr.webp" alt="QR Thanh Toán" width="260" height="260" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=ThanhToan0984315043'">
+    </div>
+    <div class="pnNote" data-pay="note">
+      📌 Sau khi chuyển khoản, chụp bill gửi về Zalo: <strong>0984315043</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CONTACT MODAL ====== -->
+<div id="contactModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="cmbBox">
+    <button class="cmbClose" onclick="document.getElementById('contactModal').classList.remove('show')">✕</button>
+    <h3 data-vi="Liên hệ tư vấn" data-en="Contact & Support"><span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-8.5 8.5c-1.1 0-2.15-.2-3.12-.6L4 20l.8-4.1A8.5 8.5 0 1111.5 20"/></svg><span>Liên hệ tư vấn</span></span></h3>
+    <p class="cmbSub" data-vi="Chọn kênh liên hệ bên dưới để được hỗ trợ nhanh nhất" data-en="Choose a contact channel below for fastest support">Chọn kênh liên hệ bên dưới để được hỗ trợ nhanh nhất</p>
+    <div class="cmb-btn-wrap">
+      <a href="https://zalo.me/0984315043" target="_blank" class="cmb-btn cmb-btn-zalo">
+        <span class="cmb-btn-icon" style="background:rgba(0,104,255,0.2);">
+          <svg width="20" height="20" viewBox="0 0 48 48"><text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#0068ff" font-size="30" font-weight="bold" font-family="Arial">Z</text></svg>
+        </span>
+        <div style="text-align:left;">
+          <div style="font-size:14px;font-weight:800;">Zalo</div>
+          <div style="font-size:11px;font-weight:400;color:rgba(255,255,255,0.5);">0984315043</div>
+        </div>
+        <svg style="margin-left:auto;opacity:0.5;" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://www.facebook.com/nttne08/" target="_blank" class="cmb-btn cmb-btn-fb">
+        <span class="cmb-btn-icon" style="background:rgba(24,119,242,0.2);">
+          <svg width="20" height="20" fill="#1877f2" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </span>
+        <div style="text-align:left;">
+          <div style="font-size:14px;font-weight:800;">Facebook</div>
+          <div style="font-size:11px;font-weight:400;color:rgba(255,255,255,0.5);">facebook.com/nttne08</div>
+        </div>
+        <svg style="margin-left:auto;opacity:0.5;" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://zalo.me/0984315043" target="_blank" class="cmb-btn cmb-btn-zalo">
+        <span class="cmb-btn-icon" style="background:rgba(0,104,255,0.2);">
+          <svg width="20" height="20" viewBox="0 0 48 48"><text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#0068ff" font-size="30" font-weight="bold" font-family="Arial">Z</text></svg>
+        </span>
+        <div style="text-align:left;">
+          <div style="font-size:14px;font-weight:800;" data-vi="Zalo (hỗ trợ 24/7)" data-en="Zalo (24/7 Support)">Zalo (hỗ trợ 24/7)</div>
+          <div style="font-size:11px;font-weight:400;color:rgba(255,255,255,0.5);" data-vi="Gửi bill sau khi thanh toán" data-en="Send receipt after payment">Gửi bill sau khi thanh toán</div>
+        </div>
+        <svg style="margin-left:auto;opacity:0.5;" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ====== IMAGE LIGHTBOX ====== -->
+<div id="imgLightbox" onclick="closeImgLightbox()">
+  <div class="lb-close" onclick="closeImgLightbox()">✕</div>
+  <img id="imgLightboxImg" src="" alt="">
+  <div class="lb-title" id="imgLightboxTitle"></div>
+</div>
+
+<!-- ====== STARFIELD BACKGROUND ====== -->
+<canvas id="starfieldCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+<!-- ====== FALLING PARTICLES ====== -->
+<canvas id="fallingCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;"></canvas>
+
+<!-- ====== CURSOR ====== -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="background-particles" id="backgroundParticles">
+  <div class="particle particle-1" style="top:-200px;right:-100px;"></div>
+  <div class="particle particle-2" style="bottom:-150px;left:-100px;"></div>
+  <div class="particle particle-3" style="top:30%;left:20%;"></div>
+  <div class="particle particle-4" style="bottom:20%;right:15%;"></div>
+</div>
+<div class="floating-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<div class="app-wrapper">
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ====== NAVIGATION ====== -->
+  
+  <nav id="mainHeaderNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:rgba(10,10,20,0.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,0.08);box-shadow:0 2px 20px rgba(0,0,0,0.3)">
+    <div class="w-full px-4 md:px-8 py-3 md:py-4 relative flex items-center justify-between">
+      
+      <!-- Left: Logo -->
+      <div class="flex-1 flex justify-start mobile-nav-brand">
+        <a href="#" class="nav-logo animate-slide-down glow-element flex items-center" style="font-family:'Space Grotesk',sans-serif;">
+          <img src="logo.webp" alt="NTXV" class="h-8 md:h-10 w-auto object-contain rounded-lg shadow-[0_4px_18px_rgba(0,0,0,0.18)]">
+        </a>
+      </div>
+
+      <!-- Center: Nav Links -->
+      <div class="hidden md:flex items-center space-x-8 desktop-nav-center">
+        <a href="#home" class="nav-link text-gray-300 hover:text-white animate-slide-down delay-100 text-glow" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+        <a href="#projects" class="nav-link text-gray-300 hover:text-white animate-slide-down delay-300 text-glow" data-vi="Dự án" data-en="Projects">Dự án</a>
+        
+        <div class="free-menu-wrap animate-slide-down delay-400" style="position:relative;">
+          <button class="nav-link text-gray-300 hover:text-white text-glow free-menu-btn" onclick="toggleFreeMenu(event)" style="display:flex;align-items:center;gap:5px;">
+            <span data-vi="Miễn phí" data-en="Free">Miễn phí</span>
+            <svg id="freeMenuChevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform 0.25s;"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="freeMenuDropdown" style="position:absolute;top:calc(100% + 10px);left:50%;background:#12122a;border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;min-width:520px;box-shadow:0 8px 32px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:opacity 0.2s,transform 0.2s;transform:translateX(-50%) translateY(-6px);z-index:999;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+            <a href="/phan-mem/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="Phần mềm" data-en="Software">Phần mềm</span>
+            </a>
+            <a href="/khoa-hoc/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="Khóa học" data-en="Courses">Khóa học</span>
+            </a>
+            <a href="/tai-nguyen/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="Tài nguyên" data-en="Resources">Tài nguyên</span>
+            </a>
+            <a href="/window-iso/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="ISO Win" data-en="Windows ISO">ISO Win</span>
+            </a>
+            <a href="/font-chu/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="Font chữ" data-en="Fonts">Font chữ</span>
+            </a>
+            <a href="/blog-toi-uu/" target="_blank" rel="noopener" onclick="closeFreeMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+              <span data-vi="Blog tối ưu" data-en="Optimize Blog">Blog tối ưu</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="animate-slide-down delay-400" style="position:relative;">
+          <button class="nav-link text-gray-300 hover:text-white text-glow" id="dichvuNavBtn" onclick="toggleDichVuNavMenu(event)" style="display:flex;align-items:center;gap:5px;">
+            <span data-vi="Dịch vụ" data-en="Services">Dịch vụ</span>
+            <svg id="dichvuNavChevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform 0.25s;"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="dichvuNavDropdown" style="position:absolute;top:calc(100% + 10px);left:50%;background:#12122a;border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;min-width:520px;box-shadow:0 8px 32px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:opacity 0.2s,transform 0.2s;transform:translateX(-50%) translateY(-6px);z-index:999;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+            <a href="/tang-tuong-tac/" target="_blank" rel="noopener" onclick="closeDichVuNavMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+                <span data-vi="Tăng Tương Tác MXH" data-en="Social Media Boost">Tăng Tương Tác MXH</span>
+              </a>
+              <a href="/tich-xanh-facebook/" target="_blank" rel="noopener" onclick="closeDichVuNavMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+                  <span data-vi="Tích Xanh Facebook" data-en="Facebook Verification">Tích Xanh Facebook</span>
+                </a>
+              <a href="/tai-khoan/" target="_blank" rel="noopener" onclick="closeDichVuNavMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+                  <span data-vi="Tài Khoản Premium" data-en="Premium Accounts">Tài Khoản Premium</span>
+                </a>
+              <a href="/cheat-game/" target="_blank" rel="noopener" onclick="closeDichVuNavMenu();" class="nav-dropdown-item" style="width:100%;padding:13px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease;text-decoration:none;">
+                  <span data-vi="Cheat Game" data-en="Game Cheats">Cheat Game</span>
+                </a>
+            </div>
+        </div>
+        <a href="#contact" class="nav-link text-gray-300 hover:text-white animate-slide-down delay-400 text-glow" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+      </div>
+
+      <!-- Right: Icons -->
+      <div class="flex-1 flex justify-end items-center gap-3 nav-right-icons">
+        <button id="searchBtn" title="Tìm kiếm" onclick="toggleSearch()" class="hidden sm:flex">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button id="langToggle" title="Switch Language VI/EN" class="hidden sm:inline-block"><span class="lang-label">VI</span></button>
+        <button id="themeToggle" title="Chuyển giao diện" class="hidden sm:inline-flex"><span class="theme-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></span></button>
+        <button id="settingsBtn" title="Cài đặt" onclick="toggleSettings()" class="hidden sm:flex"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M15 6h5"/><path d="M10 6a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 12h5"/><path d="M12 12h8"/><path d="M14 12a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 18h10"/><path d="M17 18h4"/><path d="M18 18a2 2 0 11-4 0 2 2 0 014 0z"/></svg></button>
+        <button class="md:hidden text-white flex items-center justify-center p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors" id="mobileMenuBtn" type="button" aria-label="Mở menu" onclick="toggleMobileSlideMenu(true)">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+  <!-- ====== M0BILE MENU OVERLAY ====== -->
+  <div id="mobileOverlay" onclick="toggleMobileSlideMenu(false)"></div>
+
+  <!-- ====== VIP INFINITE MARQUEE (moved into hero) ══════════ -->
+  <div id="settingsPanel">
+    <div class="settings-title" data-vi="Cài đặt hệ thống" data-en="System Settings"><span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M15 6h5"/><path d="M10 6a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 12h5"/><path d="M12 12h8"/><path d="M14 12a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 18h10"/><path d="M17 18h4"/><path d="M18 18a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span>Cài đặt hệ thống</span></span></div>
+    <div class="settings-row">
+      <span class="settings-label" data-vi="❄️ Hiệu ứng rơi" data-en="❄️ Falling effects">❄️ Hiệu ứng rơi</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="toggleParticles" checked onchange="applyParticlesSetting(this.checked)">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </label>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label" data-vi="✨ Hiệu ứng click" data-en="✨ Click effects">✨ Hiệu ứng click</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="toggleClickFx" checked onchange="applyClickFxSetting(this.checked)">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </label>
+    </div>
+    <div class="settings-row" id="fireflyRow" style="display:none;">
+      <span class="settings-label" data-vi="🌿 Đom đóm Wukong" data-en="🌿 Wukong Fireflies">🌿 Đom đóm Wukong</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="toggleFirefly" checked onchange="applyFireflySetting(this.checked)">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ====== THEME PICKER DROPDOWN ====== -->
+  <div id="themePicker">
+    <span class="tp-label" id="tpLabel"><span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18h1.2a2.8 2.8 0 002.8-2.8 2.2 2.2 0 01.7-1.6 2.8 2.8 0 011.9-.8H19a2 2 0 002-2 10.1 10.1 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>CHỌN GIAO DIỆN</span></span></span>
+    <div class="tp-option tp-active" id="tp-dark" onclick="selectTheme('dark')">
+      <div class="tp-icon tp-icon-dark"><div class="tp-swatch tp-swatch-dark"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></div></div>
+      <div class="tp-info">
+        <div class="tp-name">Dark Mode</div>
+        <div class="tp-desc">Tối huyền bí, sao lấp lánh</div>
+      </div>
+      <span class="tp-check">✓</span>
+    </div>
+    <div class="tp-option" id="tp-wukong" onclick="selectTheme('wukong')">
+      <div class="tp-icon tp-icon-wukong"><div class="tp-swatch tp-swatch-wukong"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14c1.5-4 8.5-4 10 0"/><path d="M8.5 10.5c0-2 1.3-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/><path d="M9 14.5c0 2.2 1.2 4.5 3 4.5s3-2.3 3-4.5"/><path d="M9 10c-1.2-.8-2.5-.7-3.5.2"/><path d="M15 10c1.2-.8 2.5-.7 3.5.2"/><path d="M10.5 15.5h3"/></svg></div></div>
+      <div class="tp-info">
+        <div class="tp-name">Black Myth Wukong</div>
+        <div class="tp-desc">Rừng tre Trung Hoa huyền ảo</div>
+      </div>
+      <span class="tp-check">✓</span>
+    </div>
+  </div>
+
+  <!-- ====== MOBILE MENU ====== -->
+  <div id="mobileMenu">
+    <div class="mobile-menu-head">
+      <a href="#" class="mobile-menu-logo" style="font-family:'Space Grotesk',sans-serif;">
+        <img src="logo.webp" alt="NTXV">
+        <div class="mobile-menu-brandcopy">
+          <span class="mobile-menu-eyebrow">NTXV SYSTEM</span>
+          <span class="mobile-menu-subtitle">Menu điều hướng nhanh</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" type="button" aria-label="Đóng menu" onclick="toggleMobileSlideMenu(false)"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    </div>
+    <div class="mobile-menu-body flex flex-col space-y-6">
+      <div class="mobile-menu-actions">
+        <button type="button" class="mobile-menu-action" onclick="toggleMobileSlideMenu(false);toggleSearch()">
+          <span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span data-vi="Tìm kiếm" data-en="Search">Tìm kiếm</span></span>
+        </button>
+        <button type="button" class="mobile-menu-action" onclick="toggleMobileSlideMenu(false);document.getElementById('langToggle').click()">
+          <span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8"/><path d="M8 4v3"/><path d="M6 11c2-1.4 3.4-3.4 4.1-6"/><path d="M10 11c-.7-1.4-1.6-2.6-2.8-3.7"/><path d="M14 14h6"/><path d="M17 11v10"/><path d="M14 21l3-7 3 7"/></svg><span data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</span></span>
+          <span class="mobile-menu-action-value">VI / EN</span>
+        </button>
+        <button type="button" class="mobile-menu-action" onclick="toggleMobileSlideMenu(false);document.getElementById('themeToggle').click()">
+          <span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span data-vi="Giao diện" data-en="Theme">Giao diện</span></span>
+        </button>
+        <button type="button" class="mobile-menu-action" onclick="toggleMobileSlideMenu(false);toggleSettings()">
+          <span class="ui-icon-row"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8"/><path d="M15 6h5"/><path d="M10 6a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 12h5"/><path d="M12 12h8"/><path d="M14 12a2 2 0 11-4 0 2 2 0 014 0z"/><path d="M4 18h10"/><path d="M17 18h4"/><path d="M18 18a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span data-vi="Cài đặt" data-en="Settings">Cài đặt</span></span>
+        </button>
+      </div>
+      <div class="mobile-menu-section-label">Điều hướng</div>
+      <div class="mobile-menu-links">
+        <a href="#home" class="mobile-nav-link" onclick="toggleMobileSlideMenu(false)" data-vi="Trang chủ" data-en="Home">
+          <span class="mobile-nav-icon">
+            <svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/><path d="M10 19v-4h4v4"/></svg>
+          </span>
+          <span class="mobile-nav-meta">
+            <span class="mobile-nav-label">Trang chủ</span>
+            <span class="mobile-nav-desc">Quay lại giao diện chính</span>
+          </span>
+          <span class="mobile-nav-arrow">→</span>
+        </a>
+        <a href="#projects" class="mobile-nav-link" onclick="toggleMobileSlideMenu(false)" data-vi="Dự án" data-en="Projects">
+          <span class="mobile-nav-icon">
+            <svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg>
+          </span>
+          <span class="mobile-nav-meta">
+            <span class="mobile-nav-label">Dự án</span>
+            <span class="mobile-nav-desc">Portfolio và sản phẩm nổi bật</span>
+          </span>
+          <span class="mobile-nav-arrow">→</span>
+        </a>
+        <a href="/phan-mem/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false)" class="mobile-nav-link" data-vi="Phần mềm" data-en="Software">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Phần mềm</span><span class="mobile-nav-desc">Kho phần mềm miễn phí</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/khoa-hoc/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false)" class="mobile-nav-link" data-vi="Khóa học" data-en="Courses">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 10v4c0 1.8 2.2 3 5 3s5-1.2 5-3v-4"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Khóa học</span><span class="mobile-nav-desc">Học edit, YouTube, design</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/tai-nguyen/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false)" class="mobile-nav-link" data-vi="Tài nguyên" data-en="Resources">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M6 7v11a2 2 0 002 2h8a2 2 0 002-2V7"/><path d="M9 11h6"/><path d="M9 15h4"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Tài nguyên</span><span class="mobile-nav-desc">Preset, asset, sound, PNG</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/window-iso/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false)" class="mobile-nav-link" data-vi="ISO Win" data-en="Windows ISO">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l7-1v7H4z"/><path d="M13 3l7-1v9h-7z"/><path d="M4 12h7v7l-7-1z"/><path d="M13 12h7v9l-7-1z"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">ISO Win</span><span class="mobile-nav-desc">Windows Gaming và bản gốc</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/font-chu/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false)" class="mobile-nav-link" data-vi="Font chữ" data-en="Fonts">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20l7-16 7 16"/><path d="M8 13h8"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Font chữ</span><span class="mobile-nav-desc">Bộ font đẹp cho thiết kế</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/tang-tuong-tac/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false);" class="mobile-nav-link" data-vi="Tăng Tương Tác" data-en="Social Boost">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="4"/><path d="M10 17h4"/><path d="M9 7h6"/><path d="M12 11v2"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Tăng tương tác</span><span class="mobile-nav-desc">Like, follow, view và social boost</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/tich-xanh-facebook/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false);" class="mobile-nav-link" data-vi="Tích Xanh Facebook" data-en="Facebook Verification">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v6c0 4.4-2.9 6.9-7 8-4.1-1.1-7-3.6-7-8V7l7-4z"/><path d="M9.5 12.5l1.7 1.7 3.3-3.7"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Tích xanh Facebook</span><span class="mobile-nav-desc">Dịch vụ xác minh hồ sơ</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/tai-khoan/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false);" class="mobile-nav-link" data-vi="Tài Khoản Premium" data-en="Premium Accounts">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 15h4"/><path d="M15.5 11.5h.01"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Tài khoản Premium</span><span class="mobile-nav-desc">Chọn gói tài khoản theo nhu cầu</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="/cheat-game/" target="_blank" rel="noopener" onclick="toggleMobileSlideMenu(false);" class="mobile-nav-link" data-vi="Cheat Game" data-en="Game Cheats">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/><path d="M8 9l-3 3 3 3"/><path d="M16 9l3 3-3 3"/><path d="M12 7v10"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Cheat Game</span><span class="mobile-nav-desc">Sản phẩm game và key VIP</span></span>
+          <span class="mobile-nav-arrow">↗</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link" onclick="toggleMobileSlideMenu(false)" data-vi="Liên hệ" data-en="Contact">
+          <span class="mobile-nav-icon"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-8.5 8.5c-1.1 0-2.15-.2-3.12-.6L4 20l.8-4.1A8.5 8.5 0 1111.5 20"/></svg></span>
+          <span class="mobile-nav-meta"><span class="mobile-nav-label">Liên hệ</span><span class="mobile-nav-desc">Zalo, Facebook, Discord, Email</span></span>
+          <span class="mobile-nav-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- ====== HERO SECTION ====== -->
+  
+  <section id="home" class="min-h-screen flex flex-col justify-center relative px-4 sm:px-6 pt-24 md:pt-32 pb-16">
+    <!-- VIP Hero Background from ntxv -->
+    <div class="hero-bg-vip" aria-hidden="true">
+      <div class="hero-grid-vip"></div>
+      <div class="vip-orb" style="width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.18) 0%,transparent 70%);top:-200px;right:-100px;animation-delay:0s;"></div>
+      <div class="vip-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,0.14) 0%,transparent 70%);bottom:-100px;left:-50px;animation-delay:-3s;"></div>
+      <div class="vip-orb" style="width:300px;height:300px;background:radial-gradient(circle,rgba(236,72,153,0.1) 0%,transparent 70%);top:50%;left:40%;animation-delay:-5s;"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10 w-full">
+      <div class="animate-scale-in delay-200">
+        <div class="w-28 h-28 md:w-32 md:h-32 mx-auto mb-6 md:mb-8 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-1 animate-float glow-element">
+          <div class="w-full h-full rounded-full bg-[#0a0a0f] flex items-center justify-center">
+                <img src="avt.avif" class="w-full h-full rounded-full object-cover" width="128" height="128" data-priority>
+          </div>
+        </div>
+        <div class="flex justify-center mb-2">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span data-vi="Sẵn sàng nhận dự án mới" data-en="Available for new projects">Sẵn sàng nhận dự án mới</span>
+          </div>
+        </div>
+        <p class="text-indigo-400 text-base md:text-lg mb-4 animate-fade-in-up delay-300 text-glow" id="hero-greeting">Xin chào, tôi là</p>
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 md:mb-6 animate-fade-in-up delay-400 text-glow" style="font-family:'Space Grotesk',sans-serif;" id="hero-title">
+          <span class="gradient-text">Nguyễn Trường Tú</span>
+        </h1>
+        <div class="typewriter-container animate-fade-in-up delay-500 px-2" style="display:-webkit-box;display:flex;justify-content:center;">
+          <p class="text-lg sm:text-xl md:text-2xl text-gray-400 typewriter-text" id="hero-subtitle">Developer Cheats &amp; UI/UX Designer &amp; Animation</p>
+        </div>
+        <p class="text-sm sm:text-base md:text-lg text-gray-400 mt-6 md:mt-8 max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-600 text-glow px-2" id="hero-description">Tôi là một nhà thiết kế đam mê tạo ra những trải nghiệm số tuyệt vời. Với hơn 2 năm kinh nghiệm, tôi chuyên về phát triển web và thiết kế giao diện người dùng.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 animate-fade-in-up delay-700">
+          <a href="#projects" id="hero-btn1" class="btn-primary btn-scale px-8 py-3 rounded-full text-white font-medium glow-element" data-vi="Xem dự án của tôi" data-en="View My Projects">Xem dự án của tôi</a>
+          <a href="#contact" id="hero-btn2" class="btn-outline btn-scale px-8 py-3 rounded-full text-gray-300 font-medium glow-element" data-vi="Liên hệ ngay" data-en="Contact Now">Liên hệ ngay</a>
+        </div>
+        <div class="mt-10 animate-fade-in-up delay-750">
+          <div id="vipMarquee" style="width: 100vw; max-width: 100vw; margin-left: calc(-50vw + 50%); position: relative;">
+            <div class="marquee-track" id="marqueeTrack">
+              <span class="marquee-pill">Freelancer VIP</span>
+              <span class="marquee-pill">UX/UI Design</span>
+              <span class="marquee-pill">Tích xanh chỉ từ 1399k chính chủ</span>
+              <span class="marquee-pill">Follow MXH giả cực rẻ</span>
+              <span class="marquee-pill">AI Tool Update</span>
+              <span class="marquee-pill">Panel Game An toàn tuyệt đối</span>
+              <span class="marquee-pill">Web Dev Cực Nhanh</span>
+              <span class="marquee-pill">Boost TikTok · FB · YT</span>
+              <span class="marquee-pill">Portfolio VIP 5.0</span>
+              <span class="marquee-pill">Free Fire Script</span>
+              <span class="marquee-pill">Landing Page Đẹp</span>
+              <span class="marquee-pill">SEO &amp; Analytics</span>
+              <span class="marquee-pill">Freelancer VIP</span>
+              <span class="marquee-pill">UX/UI Design</span>
+              <span class="marquee-pill">Tích xanh chỉ từ 1399k chính chủ</span>
+              <span class="marquee-pill">Follow MXH giả cực rẻ</span>
+              <span class="marquee-pill">AI Tool Update</span>
+              <span class="marquee-pill">Panel Game An toàn tuyệt đối</span>
+              <span class="marquee-pill">Web Dev Cực Nhanh</span>
+              <span class="marquee-pill">Boost TikTok · FB · YT</span>
+              <span class="marquee-pill">Portfolio VIP 5.0</span>
+              <span class="marquee-pill">Free Fire Script</span>
+              <span class="marquee-pill">Landing Page Đẹp</span>
+              <span class="marquee-pill">SEO &amp; Analytics</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-6 mt-12 animate-fade-in-up delay-800 hero-social-row">
+          <a href="https://www.facebook.com/nttne08/" target="_blank" class="social-icon text-gray-400 hover:text-blue-400 text-glow" title="Facebook">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://discord.gg/RM9WzmzcuK" target="_blank" class="social-icon text-gray-400 hover:text-indigo-400 text-glow" title="Discord" style="font-size:20px;">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://zalo.me/0984315043" target="_blank" class="social-icon text-gray-400 hover:text-blue-400 text-glow" title="Zalo">
+            <svg class="w-6 h-6" viewBox="0 0 48 48" fill="currentColor"><rect width="48" height="48" rx="8" fill="#0068ff"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="30" font-weight="bold" font-family="Arial">Z</text></svg>
+          </a>
+          <a href="https://www.instagram.com/ngtruongtu/" target="_blank" class="social-icon text-gray-400 hover:text-pink-400 text-glow" title="Instagram">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://github.com/Nguyentudzvcl" target="_blank" class="social-icon text-gray-400 hover:text-white text-glow" title="GitHub">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-fade-in-up delay-1000">
+          <a href="#about" class="text-gray-500 hover:text-indigo-400 transition-colors">
+            <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== NTXV DECOR SHOP ====== -->
+  <section class="decor-showcase decor-showcase-primary px-6" aria-label="Decor NTXV">
+    <div class="decor-showcase-inner">
+      <div class="decor-hero-grid">
+        <a class="decor-side" href="/tai-khoan/" target="_blank" rel="noopener" aria-label="Tai khoan Adobe Pro">
+          <img src="decor.webp" alt="Tai khoan Adobe Pro" loading="lazy" decoding="async">
+        </a>
+        <div class="decor-carousel" data-decor-carousel aria-label="Banner noi bat">
+          <button class="decor-carousel-btn decor-carousel-btn-prev" type="button" aria-label="Banner truoc" data-decor-prev>
+            <span>&lsaquo;</span>
+          </button>
+          <div class="decor-carousel-viewport">
+            <div class="decor-carousel-track" data-decor-track>
+              <a class="decor-slide is-active" href="/phan-mem/" target="_blank" rel="noopener" aria-label="Banner chinh NTXV">
+                <img src="ảnh chính .webp" alt="Banner chinh NTXV" loading="lazy" decoding="async">
+              </a>
+              <a class="decor-slide" href="/phan-mem/" target="_blank" rel="noopener" aria-label="Kho dich vu NTXV">
+                <img src="decor ngang 6.webp" alt="Kho dich vu NTXV" loading="lazy" decoding="async">
+              </a>
+              <a class="decor-slide" href="/tai-nguyen/" target="_blank" rel="noopener" aria-label="Tai nguyen thiet ke">
+                <img src="decor ngang 7.webp" alt="Tai nguyen thiet ke" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+          <button class="decor-carousel-btn decor-carousel-btn-next" type="button" aria-label="Banner tiep theo" data-decor-next>
+            <span>&rsaquo;</span>
+          </button>
+          <div class="decor-carousel-dots" data-decor-dots aria-label="Chon banner"></div>
+        </div>
+        <div class="decor-stack">
+          <a href="/repair/" target="_blank" rel="noopener" aria-label="Repair Windows">
+            <img src="decor8.webp" alt="Repair Windows" loading="lazy" decoding="async">
+          </a>
+          <a href="/cheat-game/" target="_blank" rel="noopener" aria-label="Cheat game">
+            <img src="decor10.webp" alt="Cheat game" loading="lazy" decoding="async">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section id="about" class="py-24 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-in-left" data-animate>
+          <h2 id="about-title" class="section-title text-3xl md:text-4xl font-bold mb-8 text-glow" style="font-family:'Space Grotesk',sans-serif;">
+            <span data-vi="Về tôi" data-en="About Me">Về tôi</span>
+          </h2>
+          <p id="about-p1" class="text-gray-400 leading-relaxed mb-6 text-glow">T&ocirc;i l&agrave; Frontend Developer &amp; UI Designer, t&#7853;p trung x&acirc;y d&#7921;ng giao di&#7879;n web r&otilde; r&agrave;ng, &#273;&#7865;p m&#7855;t v&agrave; d&#7877; d&ugrave;ng. T&ocirc;i &#432;u ti&ecirc;n s&#7843;n ph&#7849;m ch&#7841;y &#7893;n &#273;&#7883;nh, t&#7889;c &#273;&#7897; t&#7889;t v&agrave; c&oacute; b&#7889; c&#7909;c ph&ugrave; h&#7907;p v&#7899;i m&#7909;c ti&ecirc;u th&#7853;t c&#7911;a kh&aacute;ch h&agrave;ng.</p>
+          <p id="about-p2" class="text-gray-400 leading-relaxed mb-8 text-glow">Ngo&agrave;i thi&#7871;t k&#7871; v&agrave; l&#7853;p tr&igrave;nh, t&ocirc;i th&#432;&#7901;ng th&#7917; nghi&#7879;m c&ocirc;ng c&#7909; m&#7899;i, t&#7889;i &#432;u tr&#7843;i nghi&#7879;m ng&#432;&#7901;i d&ugrave;ng v&agrave; ho&agrave;n thi&#7879;n c&aacute;c d&#7883;ch v&#7909; s&#7889; nh&#432; website, t&agrave;i nguy&ecirc;n thi&#7871;t k&#7871;, ph&#7847;n m&#7873;m v&agrave; h&#7895; tr&#7907; c&#7897;ng &#273;&#7891;ng.</p>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="card-glow card-hover hov-scale p-4 rounded-xl bg-white/5 border border-white/10 scale-reveal">
+              <h4 class="text-3xl font-bold gradient-text counter" data-target="2">0</h4>
+              <p class="text-gray-400 text-sm text-glow" data-about-stat="years">N&#259;m kinh nghi&#7879;m</p>
+            </div>
+            <div class="card-glow card-hover hov-scale p-4 rounded-xl bg-white/5 border border-white/10 scale-reveal">
+              <h4 class="text-3xl font-bold gradient-text counter" data-target="10">0</h4>
+              <p class="text-gray-400 text-sm text-glow" data-about-stat="projects">D&#7921; &aacute;n ho&agrave;n th&agrave;nh</p>
+            </div>
+            <div class="card-glow card-hover hov-scale p-4 rounded-xl bg-white/5 border border-white/10 scale-reveal">
+              <h4 class="text-3xl font-bold gradient-text counter" data-target="79">0</h4>
+              <p class="text-gray-400 text-sm text-glow" data-about-stat="clients">Kh&aacute;ch h&agrave;ng h&agrave;i l&ograve;ng</p>
+            </div>
+            <div class="card-glow card-hover hov-scale p-4 rounded-xl bg-white/5 border border-white/10 scale-reveal">
+              <h4 class="text-3xl font-bold gradient-text counter" data-target="3">0</h4>
+              <p class="text-gray-400 text-sm text-glow" data-about-stat="certs">Ch&#7913;ng ch&#7881;</p>
+            </div>
+          </div>
+        </div>
+        <div class="animate-fade-in-right" data-animate>
+          <div class="card-glow hov-scale rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 p-8 border border-white/10 scale-reveal">
+            <h3 class="text-xl font-semibold mb-6 text-glow" id="exp-title" style="font-family:'Space Grotesk',sans-serif;">Kinh nghi&#7879;m l&agrave;m vi&#7879;c</h3>
+            <div class="space-y-6">
+              <div class="timeline-item">
+                <h4 class="font-medium text-white text-glow">Self-learning and design</h4>
+                <p class="text-indigo-400 text-sm text-glow" data-exp-time="self">2021 - Hi&#7879;n t&#7841;i (2026)</p>
+                <p class="text-gray-400 text-sm mt-2 text-glow" data-exp="self">T&#7921; h&#7885;c, t&#7921; x&acirc;y d&#7921;ng d&#7921; &aacute;n v&agrave; trau d&#7891;i k&#7929; n&#259;ng thi&#7871;t k&#7871; giao di&#7879;n, frontend v&agrave; t&#7889;i &#432;u tr&#7843;i nghi&#7879;m web.</p>
+              </div>
+              <div class="timeline-item">
+                <h4 class="font-medium text-white text-glow">Social media graphic design</h4>
+                <p class="text-indigo-400 text-sm text-glow" data-exp-time="social">Facebook Groups - 2021 &#273;&#7871;n nay</p>
+                <p class="text-gray-400 text-sm mt-2 text-glow" data-exp="social">Nh&#7853;n &#273;&#417;n thi&#7871;t k&#7871; v&agrave; h&#7895; tr&#7907; kh&aacute;ch h&agrave;ng qua Facebook, Zalo, Discord v&#7899;i y&ecirc;u c&#7847;u &#273;a d&#7841;ng.</p>
+              </div>
+              <div class="timeline-item">
+                <h4 class="font-medium text-white text-glow">Digital products and services</h4>
+                <p class="text-indigo-400 text-sm text-glow" data-exp-time="cheats">2023 - Hi&#7879;n t&#7841;i (2026)</p>
+                <p class="text-gray-400 text-sm mt-2 text-glow" data-exp="cheats">X&acirc;y d&#7921;ng, tr&igrave;nh b&agrave;y v&agrave; v&#7853;n h&agrave;nh c&aacute;c s&#7843;n ph&#7849;m s&#7889;, d&#7883;ch v&#7909; website, ph&#7847;n m&#7873;m v&agrave; t&agrave;i nguy&ecirc;n thi&#7871;t k&#7871;.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SKILLS SECTION ====== -->
+  <section id="skills" class="py-24 px-6 bg-gradient-to-b from-transparent via-indigo-500/5 to-transparent">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-fade-in-up" data-animate>
+        <h2 id="skills-title" class="section-title text-3xl md:text-4xl font-bold mb-4 text-glow" style="font-family:'Space Grotesk',sans-serif;">Kỹ năng của tôi</h2>
+        <p id="skills-sub" class="text-gray-400 max-w-2xl mx-auto text-glow">Những công nghệ và kỹ năng mà tôi đã tích lũy qua nhiều năm làm việc</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Graphic Design -->
+        <div class="card-glow rounded-2xl bg-white/5 border border-white/10 p-8 animate-fade-in-left" data-animate style="position:relative;overflow:hidden;">
+          <!-- Animated border glow -->
+          <div class="skill-card-border-anim"></div>
+          <!-- Shimmer sweep -->
+          <div class="sca-shimmer"></div>
+          <!-- Animated background inside card -->
+          <div class="skill-card-anim" aria-hidden="true">
+            <div class="sca-orb sca-orb-1"></div>
+            <div class="sca-orb sca-orb-2"></div>
+            <div class="sca-orb sca-orb-3"></div>
+            <div class="sca-spark sca-spark-1"></div>
+            <div class="sca-spark sca-spark-2"></div>
+            <div class="sca-spark sca-spark-3"></div>
+            <div class="sca-spark sca-spark-4"></div>
+            <div class="sca-spark sca-spark-5"></div>
+            <div class="sca-grid"></div>
+          </div>
+          <div style="position:relative;z-index:2;">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-glow">Graphic Design</h3>
+          </div>
+          <div class="space-y-5">
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">Photoshop</span><span class="skill-percent text-indigo-400 text-glow">70%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="70%" style="--progress:0.70"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">Illustrator</span><span class="skill-percent text-indigo-400 text-glow">85%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="85%" style="--progress:0.85"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">After Effects</span><span class="skill-percent text-indigo-400 text-glow">90%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="90%" style="--progress:0.90"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">Figma</span><span class="skill-percent text-indigo-400 text-glow">65%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="65%" style="--progress:0.65"></div></div></div>
+          </div>
+          </div>
+        </div>
+        <!-- IT Skills -->
+        <div class="card-glow rounded-2xl bg-white/5 border border-white/10 p-8 animate-fade-in-right" data-animate style="position:relative;overflow:hidden;">
+          <!-- Animated border glow -->
+          <div class="skill-card-border-anim"></div>
+          <!-- Shimmer sweep -->
+          <div class="sca-shimmer"></div>
+          <!-- Animated background inside card -->
+          <div class="skill-card-anim sca-it" aria-hidden="true">
+            <div class="sca-orb sca-orb-1"></div>
+            <div class="sca-orb sca-orb-2"></div>
+            <div class="sca-orb sca-orb-3"></div>
+            <div class="sca-spark sca-spark-1"></div>
+            <div class="sca-spark sca-spark-2"></div>
+            <div class="sca-spark sca-spark-3"></div>
+            <div class="sca-spark sca-spark-4"></div>
+            <div class="sca-spark sca-spark-5"></div>
+            <div class="sca-grid"></div>
+          </div>
+          <div style="position:relative;z-index:2;">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-glow">Information Technology</h3>
+          </div>
+          <div class="space-y-5">
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">Python</span><span class="skill-percent text-indigo-400 text-glow">90%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="90%" style="--progress:0.90"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">HTML / JavaScript</span><span class="skill-percent text-indigo-400 text-glow">75%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="75%" style="--progress:0.75"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">C# / C++</span><span class="skill-percent text-indigo-400 text-glow">85%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="85%" style="--progress:0.85"></div></div></div>
+            <div class="skill-item"><div class="flex justify-between mb-2"><span class="text-gray-300 text-glow">Lua Script</span><span class="skill-percent text-indigo-400 text-glow">36%</span></div><div class="skill-bar"><div class="skill-progress" data-percent="36%" style="--progress:0.36"></div></div></div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tools -->
+      <div class="mt-8 card-glow rounded-2xl bg-white/5 border border-white/10 p-8 animate-fade-in-up" data-animate>
+        <h3 class="text-xl font-semibold mb-6 text-center text-glow" data-tools-heading>Công cụ &amp; Khác</h3>
+        <div class="flex flex-wrap justify-center gap-4" data-tools-grid>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Indesign</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Premiere</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Capcut</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Visual Code</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Adobe XD</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Canva</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">AI Support</span>
+          <span class="tool-badge glow-element px-4 py-2 rounded-full text-sm">Cinema 4D</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS SECTION ====== -->
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-fade-in-up" data-animate>
+        <h2 id="projects-title" class="section-title text-3xl md:text-4xl font-bold mb-4 text-glow" style="font-family:'Space Grotesk',sans-serif;">Dự án nổi bật</h2>
+        <p id="projects-sub" class="text-gray-400 max-w-2xl mx-auto text-glow">Một số dự án tiêu biểu mà tôi đã thực hiện</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="featuredProjectsGrid">
+        <!-- Project 1 -->
+        <div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up" data-animate>
+            <div class="h-48 w-full overflow-hidden" style="cursor:zoom-in;" onclick="openImgLightbox('panel.webp','Free Fire cheating software')"><img src="panel.webp" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#1e1040,#3d1a6e,#0a0a1e)'"></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-xs">C#</span><span class="px-2 py-1 rounded-md bg-purple-500/20 text-purple-300 text-xs">C++</span></div>
+            <h3 class="text-xl font-semibold mb-2 text-glow">Free Fire cheating software</h3>
+            <p class="text-gray-400 text-sm mb-4 text-glow" data-vi="Nền tảng gian lận game hàng đầu an toàn và minh bạch. Được nhiều người đánh giá tích cực" data-en="The leading game cheating platform • safe, transparent, and highly rated by many users">Nền tảng gian lận game hàng đầu an toàn và minh bạch. Được nhiều người đánh giá tích cực</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Demo</a>
+              <a href="/cheat-game/" target="_blank" rel="noopener" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg> <span data-vi="Chi tiết" data-en="Details">Chi tiết</span></a>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-200" data-animate>
+            <div class="h-48 w-full overflow-hidden" style="cursor:zoom-in;" onclick="openImgLightbox('web.webp','Website information')"><img src="web.webp" class="project-image w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-md bg-pink-500/20 text-pink-300 text-xs">HTML / Tailwind</span><span class="px-2 py-1 rounded-md bg-blue-500/20 text-blue-300 text-xs">JavaScript</span></div>
+            <h3 class="text-xl font-semibold mb-2 text-glow">Website information</h3>
+            <p class="text-gray-400 text-sm mb-4 text-glow" data-vi="Website chính thức của Nguyễn Trường Tú nhằm xây dựng thương hiệu cá nhân" data-en="Official personal branding website of Nguyen Truong Tu">Website chính thức của Nguyễn Trường Tú nhằm xây dựng thương hiệu cá nhân</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Demo</a>
+              <a href="#" onclick="event.preventDefault();openProjectDetail('web')" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg> Chi tiết</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-300" data-animate>
+              <div class="h-48 w-full overflow-hidden" style="cursor:zoom-in;" onclick="openImgLightbox('tk1.jpg','Dự án tốt nghiệp')"><img src="tk1.jpg" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#1e1040,#3d1a6e,#0a0a1e)'"></div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs">Illustrator</span><span class="px-2 py-1 rounded-md bg-pink-500/20 text-pink-300 text-xs">InDesign</span></div>
+              <h3 class="text-xl font-semibold mb-2 text-glow">Dự án tốt nghiệp</h3>
+              <p class="text-gray-400 text-sm mb-4 text-glow" data-vi="Dự án tốt nghiệp tập trung vào thiết kế hộp màu với bố cục chỉn chu, trình bày trực quan và định hướng thẩm mỹ rõ ràng." data-en="Graduation project focused on color box design with a polished layout, clear presentation, and a strong visual direction.">Dự án tốt nghiệp tập trung vào thiết kế hộp màu với bố cục chỉn chu, trình bày trực quan và định hướng thẩm mỹ rõ ràng.</p>
+              <div class="flex gap-3">
+                <a href="#" onclick="event.preventDefault();openImgLightbox('tk1.jpg','Dự án tốt nghiệp')" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Demo</a>
+                <a href="#" onclick="event.preventDefault();openProjectDetail('totnghiep')" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg> Chi tiết</a>
+              </div>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-400" data-animate>
+              <div class="h-48 w-full overflow-hidden" style="cursor:zoom-in;" onclick="openImgLightbox('sc.webp','Script Hack Roblox')"><img src="sc.webp" class="project-image w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-md bg-green-500/20 text-green-300 text-xs">Lua Script</span><span class="px-2 py-1 rounded-md bg-cyan-500/20 text-cyan-300 text-xs">C#</span></div>
+            <h3 class="text-xl font-semibold mb-2 text-glow">Script Hack Roblox</h3>
+            <p class="text-gray-400 text-sm mb-4 text-glow" data-vi="Script chuyên dùng để gian lận game, mang đến trải nghiệm độc đáo cho người dùng Roblox" data-en="Specialized game cheating scripts delivering unique experiences for Roblox players">Script chuyên dùng để gian lận game, mang đến trải nghiệm độc đáo cho người dùng Roblox</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Demo</a>
+              <a href="/cheat-game/" target="_blank" rel="noopener" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg> Chi tiết</a>
+            </div>
+      </div>
+    </div>
+
+        <!-- Project 4  •  Animation / Motion Design (YouTube modal) -->
+        <div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-400" data-animate style="cursor:pointer;" onclick="openYTModal('https://www.youtube.com/embed/MTNuhm1Tj2s?autoplay=1&rel=0')">
+          <!-- Thumbnail with play overlay -->
+          <div class="h-48 w-full overflow-hidden" style="position:relative;background:linear-gradient(135deg,#1a1040,#2d0050,#0a0020);">
+              <img src="https://img.youtube.com/vi/MTNuhm1Tj2s/hqdefault.jpg" class="project-image w-full h-full object-cover" style="opacity:0.7;transition:transform 0.4s ease,opacity 0.4s ease;" onerror="this.style.display='none'">
+            <!-- Play button overlay -->
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);transition:background 0.3s;" onmouseover="this.style.background='rgba(0,0,0,0.15)'" onmouseout="this.style.background='rgba(0,0,0,0.25)'">
+              <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,0,0,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,0,0,0.6),0 4px 16px rgba(0,0,0,0.5);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.12)';this.style.boxShadow='0 0 40px rgba(255,0,0,0.8),0 4px 20px rgba(0,0,0,0.6)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 0 24px rgba(255,0,0,0.6),0 4px 16px rgba(0,0,0,0.5)'">
+                <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <!-- YT badge -->
+            <div style="position:absolute;top:10px;right:10px;background:rgba(255,0,0,0.9);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:800;color:white;letter-spacing:0.5px;display:flex;align-items:center;gap:4px;">
+              <svg width="12" height="12" fill="white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2 py-1 rounded-md bg-red-500/20 text-red-300 text-xs">After Effects</span>
+              <span class="px-2 py-1 rounded-md bg-orange-500/20 text-orange-300 text-xs">Motion Design</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 text-glow" data-vi="Animation & Motion Design" data-en="Animation & Motion Design">Animation & Motion Design</h3>
+            <p class="text-gray-400 text-sm mb-4 text-glow" data-vi="Bộ sưu tập các dự án motion design và animation sáng tạo • được sản xuất bằng Adobe After Effects" data-en="Collection of creative motion design and animation projects • produced with Adobe After Effects">Bộ sưu tập các dự án motion design và animation sáng tạo • được sản xuất bằng Adobe After Effects</p>
+            <div class="flex gap-3">
+              <button onclick="event.stopPropagation();openYTModal('https://www.youtube.com/embed/MTNuhm1Tj2s?autoplay=1&rel=0')" class="text-red-400 hover:text-red-300 text-sm flex items-center gap-1 text-glow" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span data-vi="Xem video" data-en="Watch Video">Xem video</span>
+              </button>
+            </div>
+          </div>
+        </div>
+  </section>
+
+  <section class="decor-showcase decor-showcase-secondary px-6" aria-label="Banner bo sung NTXV">
+    <div class="decor-showcase-inner">
+      <div class="decor-card-row" aria-label="Bo anh decor">
+        <a href="/tai-khoan/" target="_blank" rel="noopener"><img src="decor2.webp" alt="ChatGPT Plus" loading="lazy" decoding="async"></a>
+        <a href="/khoa-hoc/" target="_blank" rel="noopener"><img src="decor3.webp" alt="Khoa hoc CapCut" loading="lazy" decoding="async"></a>
+        <a href="/tai-nguyen/" target="_blank" rel="noopener"><img src="decor4.webp" alt="Tai nguyen thiet ke" loading="lazy" decoding="async"></a>
+        <a href="/tai-khoan/" target="_blank" rel="noopener"><img src="newadobe.webp" alt="Tai khoan Adobe" loading="lazy" decoding="async"></a>
+        <a href="/tang-tuong-tac/" target="_blank" rel="noopener"><img src="newfb.webp" alt="Cong dong Facebook" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SOCIAL BOOST SECTION ====== -->
+  <!-- ====== SOCIAL BOOST SECTION ====== -->
+  <section id="boost" class="py-24 px-6 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14 animate-fade-in-up" data-animate>
+        <h2 id="boost-title" class="section-title text-3xl md:text-4xl font-bold mb-4 text-glow" style="font-family:'Space Grotesk',sans-serif;">T&#259;ng T&#432;&#417;ng T&aacute;c MXH</h2>
+        <p id="boost-sub" class="text-gray-400 max-w-2xl mx-auto text-glow">D&#7883;ch v&#7909; t&#259;ng followers, like, comment ch&#7845;t l&#432;&#7907;ng cao tr&ecirc;n c&aacute;c n&#7873;n t&#7843;ng m&#7841;ng x&atilde; h&#7897;i h&agrave;ng &#273;&#7847;u</p>
+      </div>
+
+      <!-- ORDER PANEL -->
+      <div class="boost-order-panel animate-fade-in-up" data-animate>
+
+        <!-- ROW 1: N&#7873;n t&#7843;ng + Ph&acirc;n lo&#7841;i -->
+        <div class="boost-row-2col">
+          <!-- N&#7873;n t&#7843;ng -->
+          <div class="boost-field-group">
+            <label class="boost-label" data-vi="N&#7873;n t&#7843;ng" data-en="Platform">N&#7873;n t&#7843;ng</label>
+            <div class="boost-select-wrap" id="boostPlatformWrap">
+              <button class="boost-select-btn" id="boostPlatformBtn" onclick="boostToggleDropdown('platform')">
+                <span class="boost-select-icon" id="boostPlatformIcon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </span>
+                <span class="boost-select-text" id="boostPlatformText">Facebook</span>
+                <svg class="boost-chevron" id="boostPlatformChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="boost-dropdown" id="boostPlatformDropdown">
+                <div class="boost-dropdown-item" data-value="facebook" data-label="Facebook" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  Facebook
+                </div>
+                <div class="boost-dropdown-item" data-value="tiktok" data-label="TikTok" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M38.4 14.4c-3.2 0-5.6-2.4-5.6-5.6V6h-6.4v26.4c0 2.4-2 4.4-4.4 4.4s-4.4-2-4.4-4.4 2-4.4 4.4-4.4c.48 0 .96.08 1.4.2V22c-.48-.06-.96-.1-1.4-.1-5.8 0-10.4 4.6-10.4 10.4S16.2 42.8 22 42.8s10.4-4.6 10.4-10.4V23.2c2.24 1.52 4.88 2.4 7.6 2.4V20c-.56 0-1.12-.04-1.6-.12V14.4z" fill="#fe2c55"/></svg>
+                  TikTok
+                </div>
+                <div class="boost-dropdown-item" data-value="instagram" data-label="Instagram" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="ig1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig1)"/><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="white" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="white" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg>
+                  Instagram
+                </div>
+                <div class="boost-dropdown-item" data-value="youtube" data-label="YouTube" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  YouTube
+                </div>
+                <div class="boost-dropdown-item" data-value="telegram" data-label="Telegram" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.19 13.375l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.958.184z"/></svg>
+                  Telegram
+                </div>
+                <div class="boost-dropdown-item" data-value="spotify" data-label="Spotify" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                  Spotify
+                </div>
+                <div class="boost-dropdown-item" data-value="shopee" data-label="Shopee" onclick="boostSelectPlatform(this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#EE4D2D"><path d="M12 1a5 5 0 0 0-5 5H5a2 2 0 0 0-2 2l-1 12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2L21 8a2 2 0 0 0-2-2h-2a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                  Shopee
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ph&acirc;n lo&#7841;i -->
+          <div class="boost-field-group">
+            <label class="boost-label" data-vi="Ph&acirc;n lo&#7841;i" data-en="Category">Ph&acirc;n lo&#7841;i</label>
+            <div class="boost-select-wrap" id="boostCategoryWrap">
+              <button class="boost-select-btn" id="boostCategoryBtn" onclick="boostToggleDropdown('category')">
+                <span class="boost-select-icon" id="boostCategoryIcon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </span>
+                <span class="boost-select-text" id="boostCategoryText">T&#259;ng Like B&agrave;i Vi&#7871;t</span>
+                <svg class="boost-chevron" id="boostCategoryChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="boost-dropdown" id="boostCategoryDropdown">
+                <!-- populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Dịch vụ (danh sách giá) -->
+        <div class="boost-field-group" style="margin-top:20px;">
+          <label class="boost-label" data-vi="Dịch vụ" data-en="Service">Dịch vụ</label>
+          <div id="boostServiceList" style="max-height:340px;overflow-y:auto;padding-right:4px;">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- ROW 3: Nút mua -->
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary flex-1 py-3 rounded-xl text-white text-sm font-bold glow-element ripple-btn" style="min-width:180px;" onclick="boostBuyNow()" data-vi="Đặt hàng ngay" data-en="Order Now">Đặt hàng ngay</button>
+          <button class="btn-outline px-6 py-3 rounded-xl text-gray-300 text-sm font-medium glow-element" onclick="document.getElementById('contactModal').classList.add('show')" data-vi="Liên hệ tư vấn" data-en="Contact Support">Liên hệ tư vấn</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FREE FIRE / CHEAT SECTION ====== -->
+  <section id="freefire" class="py-24 px-6 bg-gradient-to-b from-transparent via-orange-500/5 to-transparent">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-fade-in-up" data-animate>
+        <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 text-glow" style="font-family:'Space Grotesk',sans-serif;" data-vi="NTXV • Cheat Hàng Đầu" data-en="NTXV • #1 Cheat Brand">NTXV • Cheat Hàng Đầu</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-glow" data-vi="Dịch vụ cheat Free Fire uy tín, an toàn và được trăm game thủ tin tưởng" data-en="Trusted Free Fire cheat service • safe, reliable, and trusted by hundreds of players">Dịch vụ cheat Free Fire uy tín, an toàn và được trăm game thủ tin tưởng</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+
+        <!-- ===== AIMBOT NTXV ===== -->
+        <div class="project-card card-glow hov-scale rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up scale-reveal" data-animate>
+          <!-- Ảnh sản phẩm -->
+          <div class="relative overflow-hidden product-img-glow-2" style="height:200px;cursor:zoom-in;" onclick="openImgLightbox('vip2.webp','Aimbot NTXV (PC)')">
+              <img src="vip2.webp" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#1e1040,#3d1a6e,#0a0a1e)'">
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(10,10,20,0.85) 100%);"></div>
+            <div style="position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 72px 72px 0;border-color:transparent #ec4899 transparent transparent;"></div>
+            <div style="position:absolute;top:8px;right:4px;color:white;font-size:8px;font-weight:900;letter-spacing:1.5px;transform:rotate(45deg);font-family:'Space Grotesk',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,0.5);">PREMIUM</div>
+            <div style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,0.5);border-radius:6px;padding:3px 7px;font-size:10px;color:rgba(255,255,255,0.7);">🔍 Nhấn để xem</div>
+            <div style="position:absolute;bottom:14px;left:16px;">
+              <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.8);margin:0;">Aimbot NTXV (PC)</h3>
+            </div>
+          </div>
+          <!-- Card body -->
+          <div class="p-5">
+            <p class="text-gray-400 text-sm mb-5 leading-relaxed text-glow" data-vi="Aimbot safe • Định vị ESP vật phẩm, súng. Phiên bản cực kỳ ổn định, cập nhật thường xuyên và an toàn 100% khi bạn chơi đúng cách." data-en="Aimbot safe • ESP item & weapon locator. Extremely stable, regularly updated and 100% safe when used correctly.">Aimbot safe • Định vị ESP vật phẩm, súng. Phiên bản cực kỳ ổn định, cập nhật thường xuyên và an toàn 100% khi bạn chơi đúng cách.</p>
+            <div class="cheat-price-grid mb-5" data-product="Aimbot NTXV">
+              <div class="cheat-price-cell selectable-price" data-label="Key 1 ngày" data-price="25.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 1 ngày</span><span class="cheat-price-num">25.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 3 ngày" data-price="65.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 3 ngày</span><span class="cheat-price-num">65.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 7 ngày" data-price="120.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 7 ngày</span><span class="cheat-price-num">120.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 14 ngày" data-price="225.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 14 ngày</span><span class="cheat-price-num">225.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 30 ngày" data-price="350.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 30 ngày</span><span class="cheat-price-num">350.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key vĩnh viễn" data-price="1.900.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key vĩnh viễn</span><span class="cheat-price-num">1.900.000</span><span class="cheat-vnd">VND</span></div>
+            </div>
+            <button class="btn-primary w-full py-3 rounded-xl text-white text-sm font-bold glow-element ripple-btn" onclick="buyWithSelected(this)" data-vi="Mua ngay" data-en="Buy Now">Mua ngay</button>
+          </div>
+        </div>
+
+        <!-- ===== BYPASS ANTIBAN ===== -->
+        <div class="project-card card-glow hov-scale rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-200 scale-reveal" data-animate>
+          <div class="relative overflow-hidden product-img-glow-1" style="height:200px;cursor:zoom-in;" onclick="openImgLightbox('vip3.webp','Bypass Antiban')">
+              <img src="vip3.webp" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#0f2a10,#1a5020,#0a1a0c)'">
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(10,10,20,0.85) 100%);"></div>
+            <div style="position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 72px 72px 0;border-color:transparent #6366f1 transparent transparent;"></div>
+            <div style="position:absolute;top:8px;right:4px;color:white;font-size:8px;font-weight:900;letter-spacing:1.5px;transform:rotate(45deg);font-family:'Space Grotesk',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,0.5);">PREMIUM</div>
+            <div style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,0.5);border-radius:6px;padding:3px 7px;font-size:10px;color:rgba(255,255,255,0.7);">🔍 Nhấn để xem</div>
+            <div style="position:absolute;bottom:14px;left:16px;">
+              <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.8);margin:0;">Bypass Antiban</h3>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-gray-400 text-sm mb-5 leading-relaxed text-glow" data-vi="Bypass chống phát hiện, vượt qua anticheat Free Fire. Cập nhật liên tục sau mỗi bản vá, bảo vệ tài khoản tuyệt đối." data-en="Anti-detection bypass, circumvents Free Fire anticheat. Continuously updated after each patch, absolute account protection.">Bypass chống phát hiện, vượt qua anticheat Free Fire. Cập nhật liên tục sau mỗi bản vá, bảo vệ tài khoản tuyệt đối.</p>
+            <div class="cheat-price-grid mb-5" data-product="Bypass Antiban">
+              <div class="cheat-price-cell selectable-price" data-label="Key 1 ngày" data-price="25.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 1 ngày</span><span class="cheat-price-num">25.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 3 ngày" data-price="70.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 3 ngày</span><span class="cheat-price-num">70.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 7 ngày" data-price="130.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 7 ngày</span><span class="cheat-price-num">130.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 14 ngày" data-price="240.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 14 ngày</span><span class="cheat-price-num">240.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key 30 ngày" data-price="400.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key 30 ngày</span><span class="cheat-price-num">400.000</span><span class="cheat-vnd">VND</span></div>
+              <div class="cheat-price-cell selectable-price" data-label="Key vĩnh viễn" data-price="2.500.000" onclick="selectPrice(this)"><span class="cheat-key-label">Key vĩnh viễn</span><span class="cheat-price-num">2.500.000</span><span class="cheat-vnd">VND</span></div>
+            </div>
+            <button class="btn-primary w-full py-3 rounded-xl text-white text-sm font-bold glow-element ripple-btn" onclick="buyWithSelected(this)" data-vi="Mua ngay" data-en="Buy Now">Mua ngay</button>
+          </div>
+        </div>
+
+        <!-- ===== PC OPTIMIZER ===== -->
+        <div class="project-card card-glow hov-scale rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up delay-400 scale-reveal" data-animate>
+          <div class="relative overflow-hidden product-img-glow-3" style="height:200px;cursor:zoom-in;" onclick="openImgLightbox('vip4.webp','Tối Ưu Máy (PC)')">
+              <img src="vip4.webp" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#001d40,#003070,#000d20)'">
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(10,10,20,0.85) 100%);"></div>
+            <div style="position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 72px 72px 0;border-color:transparent #06b6d4 transparent transparent;"></div>
+            <div style="position:absolute;top:8px;right:4px;color:white;font-size:8px;font-weight:900;letter-spacing:1.5px;transform:rotate(45deg);font-family:'Space Grotesk',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,0.5);">TOOL PC</div>
+            <div style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,0.5);border-radius:6px;padding:3px 7px;font-size:10px;color:rgba(255,255,255,0.7);">🔍 Nhấn để xem</div>
+            <div style="position:absolute;bottom:14px;left:16px;">
+              <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.8);margin:0;" data-vi="Tối Ưu Máy (PC)" data-en="PC Optimizer">Tối Ưu Máy (PC)</h3>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-gray-400 text-sm mb-5 leading-relaxed text-glow" data-vi="Tối ưu PC do NTXV phát triển: tắt tiến trình nền, bật High Performance mode, giảm độ trễ tối đa, tăng FPS trong game." data-en="PC optimizer by NTXV: kill background processes, enable High Performance mode, max latency reduction, boost in-game FPS.">Tối ưu PC do NTXV phát triển: tắt tiến trình nền, bật High Performance mode, giảm độ trễ tối đa, tăng FPS trong game.</p>
+            <!-- Single fixed price  •  also selectable -->
+            <div class="cheat-price-grid mb-5" data-product="PC Optimizer">
+              <div class="cheat-price-cell selectable-price" data-label="Mua 1 lần – Dùng vĩnh viễn" data-price="299.000" onclick="selectPrice(this)" style="grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;">
+                <div><span class="cheat-key-label" style="display:block;">Giá niêm yết</span><span class="cheat-price-num" style="font-size:26px;">299.000</span><span class="cheat-vnd" style="font-size:10px;"> VND · Mua 1 lần • Dùng vĩnh viễn</span></div>
+                <div style="font-size:40px;line-height:1;">💻</div>
+              </div>
+            </div>
+            <button class="btn-primary w-full py-3 rounded-xl text-white text-sm font-bold glow-element ripple-btn" onclick="buyWithSelected(this)" data-vi="Mua ngay" data-en="Buy Now">Mua ngay</button>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <div class="text-center animate-fade-in-up">
+        <button class="btn-outline px-8 py-3 rounded-full text-gray-300 font-medium inline-flex items-center gap-2 glow-element" data-contact-now-btn onclick="document.getElementById('contactModal').classList.add('show')" data-vi="Liên hệ tư vấn" data-en="Get Consultation">Liên hệ tư vấn</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== CONTACT SECTION ====== -->
+  <section id="contact" class="py-24 px-6 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14 animate-fade-in-up" data-animate>
+        <h2 id="contact-title" class="section-title text-3xl md:text-4xl font-bold mb-4 text-glow" style="font-family:'Space Grotesk',sans-serif;">Liên hệ với tôi</h2>
+        <p id="contact-sub" class="text-gray-400 max-w-2xl mx-auto text-glow">Bạn có dự án cần thực hiện? Hãy liên hệ với tôi để được tư vấn miễn phí!</p>
+      </div>
+
+      <!-- Contact Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 animate-fade-in-up delay-200" data-animate>
+
+        <!-- Zalo -->
+        <a href="https://zalo.me/0984315043" target="_blank" class="contact-card-new group">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#0068ff,#0052d4);">
+            <svg width="24" height="24" viewBox="0 0 48 48"><text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="30" font-weight="bold" font-family="Arial">Z</text></svg>
+          </div>
+          <div class="contact-card-body">
+            <div class="contact-card-name">Zalo</div>
+            <div class="contact-card-val">0984315043</div>
+            <div class="contact-card-note">Hỗ trợ & gửi bill 24/7</div>
+          </div>
+          <svg class="contact-card-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/nttne08/" target="_blank" class="contact-card-new group">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#1877f2,#0a5bd1);">
+            <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </div>
+          <div class="contact-card-body">
+            <div class="contact-card-name">Facebook</div>
+            <div class="contact-card-val">nttne08</div>
+            <div class="contact-card-note">Nhắn tin tư vấn</div>
+          </div>
+          <svg class="contact-card-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- Discord -->
+        <a href="https://discord.gg/RM9WzmzcuK" target="_blank" class="contact-card-new group">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#5865f2,#4752c4);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/>
+            </svg>
+          </div>
+          <div class="contact-card-body">
+            <div class="contact-card-name">Discord</div>
+            <div class="contact-card-val">NTXV Server</div>
+            <div class="contact-card-note">Cộng đồng & hỗ trợ</div>
+          </div>
+          <svg class="contact-card-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/ngtruongtu/" target="_blank" class="contact-card-new group">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);">
+            <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="contact-card-body">
+            <div class="contact-card-name">Instagram</div>
+            <div class="contact-card-val">@ngtruongtu</div>
+            <div class="contact-card-note">Theo dõi & DM</div>
+          </div>
+          <svg class="contact-card-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:tuntts02109@gmail.com?subject=Li%C3%AAn%20h%E1%BB%87%20t%C6%B0%20v%E1%BA%A5n%20d%E1%BB%8Bch%20v%E1%BB%A5%20NTXV&body=Ch%C3%A0o%20NTXV%2C%0D%0A%0D%0AM%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%E1%BB%81%3A%0D%0A-%20D%E1%BB%8Bch%20v%E1%BB%A5%20quan%20t%C3%A2m%3A%20%0D%0A-%20M%E1%BB%A5c%20ti%C3%AAu%20%2F%20nhu%20c%E1%BA%A7u%3A%20%0D%0A-%20Ng%C3%A2n%20s%C3%A1ch%20d%E1%BB%B1%20ki%E1%BA%BFn%3A%20%0D%0A-%20Th%E1%BB%9Di%20gian%20mong%20mu%E1%BB%91n%3A%20%0D%0A%0D%0AMong%20NTXV%20ph%E1%BA%A3n%20h%E1%BB%93i%20gi%C3%BAp%20m%C3%ACnh.%0D%0A%0D%0AC%E1%BA%A3m%20%C6%A1n!" target="_blank" rel="noopener noreferrer" class="contact-card-new group sm:col-span-2">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#ea4335,#c5221f);">
+            <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="contact-card-body">
+            <div class="contact-card-name">Email</div>
+            <div class="contact-card-val">tuntts02109@gmail.com</div>
+            <div class="contact-card-note">TP. Hồ Chí Minh • Hỗ trợ 24/7</div>
+          </div>
+          <svg class="contact-card-arrow" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== OCEAN WAVE OVERLAY ====== -->
+  <div id="oceanWave">
+    <div class="ow-layer ow-layer-1"></div>
+    <div class="ow-layer ow-layer-2"></div>
+    <div class="ow-layer ow-layer-3"></div>
+  </div>
+
+  <!-- ====== SEARCH OVERLAY ====== -->
+  <div id="searchOverlay" onclick="if(event.target===this)closeSearch()">
+    <div class="search-box">
+      <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="searchInput" type="text" placeholder="Tìm kiếm: phần mềm, dịch vụ, kỹ năng, mạng xã hội... (Ctrl+K)" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+      <button class="search-close-btn" onclick="closeSearch()">✕</button>
+    </div>
+    <div id="searchResults"></div>
+    <div class="search-hint">Nhấn <kbd style="background:rgba(255,255,255,0.1);padding:2px 7px;border-radius:4px;font-size:10px;border:1px solid rgba(255,255,255,0.2)">ESC</kbd> để đóng &nbsp;·&nbsp; <kbd style="background:rgba(255,255,255,0.1);padding:2px 7px;border-radius:4px;font-size:10px;border:1px solid rgba(255,255,255,0.2)">Ctrl+K</kbd> để mở nhanh</div>
+  </div>
+
+</div>
+
+
+
+<!-- subpageTab removed -->
+
+<!-- ====== CLOSE BUTTON FOR SUB-PAGE ====== -->
+<button id="subpageCloseBtn" onclick="closeSubpage()" title="Đóng / Close">✕</button>
+
+<!-- ====== SUB-PAGE PANEL ====== -->
+<!-- Subpage particles  •  OUTSIDE panel so fixed positioning works correctly -->
+<canvas id="spFallingCanvas" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99994;opacity:0.7;"></canvas>
+<div class="sp-bg-orb" style="display:none;position:fixed;top:10%;left:5%;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.12) 0%,transparent 70%);pointer-events:none;z-index:99994;animation:spOrbFloat 14s ease-in-out infinite;"></div>
+<div class="sp-bg-orb" style="display:none;position:fixed;top:50%;right:8%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,0.1) 0%,transparent 70%);pointer-events:none;z-index:99994;animation:spOrbFloat 18s ease-in-out infinite reverse;"></div>
+<div class="sp-bg-orb" style="display:none;position:fixed;bottom:15%;left:20%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,0.09) 0%,transparent 70%);pointer-events:none;z-index:99994;animation:spOrbFloat 22s ease-in-out infinite 3s;"></div>
+
+<div id="subpagePanel">
+  <!-- Sticky Nav -->
+  <nav class="sp-nav" style="position:relative;z-index:10;">
+    <a href="#" class="text-xl font-bold gradient-text" style="font-family:'Space Grotesk',sans-serif; text-decoration:none;">NTXV • Free Tools</a>
+    <button class="sp-nav-close" onclick="closeSubpage()" aria-label="Đóng">✕</button>
+  </nav>
+
+  <!-- spFpsCounter removed -->
+
+  <!-- Hero -->
+  <div style="position:relative;z-index:1;text-align:center;padding:80px 24px 40px;max-width:700px;margin:0 auto;">
+    <div style="display:inline-block;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.15));border:1px solid rgba(99,102,241,0.3);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:600;color:#a78bfa;letter-spacing:1px;margin-bottom:20px;" id="spBadge">✨ MIỄN PHÍ 100%</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;" class="gradient-text" id="spHeroTitle">Kho Phần Mềm Miễn Phí</h1>
+    <p style="color:rgba(255,255,255,0.5);font-size:16px;line-height:1.6;max-width:500px;margin:0 auto;" id="spHeroSub">Tải về và sử dụng hoàn toàn miễn phí • không cần tài khoản, không ẩn phí</p>
+  </div>
+
+  <!-- Tools Grid -->
+  <div style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 100px;">
+
+    <!-- Section Heading -->
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px;" class="sp-scroll-reveal" id="spDesignTitle">
+      <span style="background:linear-gradient(135deg,#6366f1,#a855f7);width:4px;height:22px;border-radius:2px;display:inline-block;flex-shrink:0;"></span>
+      🎨 Adobe & Creative Suite
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:60px;">
+
+      <!-- Photoshop -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#001d6e,#0f3460);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#31A8FF"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="900" font-family="Arial">Ps</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe Photoshop</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(49,168,255,0.15);color:#31A8FF;">Photo</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Design</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-ps">Chỉnh sửa ảnh chuyên nghiệp, compositing, retouching và thiết kế đồ họa raster cao cấp</p>
+        <a href="https://drive.google.com/file/d/1uJKiMioPD9FecxAwNXE5v_pPhGYb-zDf/view?usp=sharing" target="_blank" class="dl-btn" id="spDlCard-ps">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-ps">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- Illustrator -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#4a1a00,#7c2d00);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#FF9A00"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="900" font-family="Arial">Ai</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe Illustrator</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(255,154,0,0.15);color:#FF9A00;">Vector</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Logo</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-ai">Thiết kế đồ họa vector không giới hạn độ phân giải • logo, icon, poster, typography</p>
+        <a href="https://drive.google.com/file/d/1i3drGggcgwIfOjBOrScBj4He5ihQ_5-5/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-ai">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- After Effects -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#1a0030,#3d0060);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#9999FF"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="900" font-family="Arial">Ae</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe After Effects</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(153,153,255,0.15);color:#9999FF;">Motion</span>
+              <span class="dl-tag" style="background:rgba(168,85,247,0.12);color:#c084fc;">VFX</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-ae">Hiệu ứng chuyển động, animation, visual effects và compositing cho video chuyên nghiệp</p>
+        <a href="https://drive.google.com/file/d/1tVmZW5gN-MCaOz7-_fskM4okHOATjBkJ/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-ae">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- Premiere -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#1a0030,#2d0050);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#E77DFF"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="900" font-family="Arial">Pr</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe Premiere Pro</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(231,125,255,0.15);color:#E77DFF;">Video</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Edit</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-pr">Dựng phim chuyên nghiệp, chỉnh màu LUT, multicam và xuất video chất lượng 4K/8K</p>
+        <a href="https://drive.google.com/file/d/1tJWfySCpaFjlkwT2fzNlmG92pDL0GF16/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-pr">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- InDesign -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#2d001a,#5a0033);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#FF3D7F"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="900" font-family="Arial">Id</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe InDesign</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(255,61,127,0.15);color:#FF3D7F;">Print</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Layout</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-id">Thiết kế ấn phẩm, tạp chí, sách, brochure và tài liệu đa trang chuyên nghiệp</p>
+        <a href="https://www.mediafire.com/file/c37fqdc5cy2rm7t/AdobeInDesign2020v15.1.2.226x64.rar/file" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-id">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- Acrobat Pro -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#4a0000,#8b0000);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#FF0000"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="900" font-family="Arial">Ac</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe Acrobat Pro</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(255,0,0,0.15);color:#ff6b6b;">PDF</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Edit</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-acro">Tạo, chỉnh sửa, ký và bảo mật tài liệu PDF chuyên nghiệp • tiêu chuẩn ngành</p>
+        <a href="https://drive.google.com/file/d/1tJWfySCpaFjlkwT2fzNlmG92pDL0GF16/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-acro">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- Character Animation -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#001a30,#003355);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="6" fill="#00C8FF"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="900" font-family="Arial">Ch</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Adobe Character Animator</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(0,200,255,0.15);color:#00C8FF;">Puppet</span>
+              <span class="dl-tag" style="background:rgba(168,85,247,0.12);color:#c084fc;">Anim</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-ch">Hoạt hình nhân vật 2D theo thời gian thực dùng webcam • livestream, phim hoạt hình</p>
+        <a href="https://drive.google.com/file/d/10x43o6hWRHc8DNLTGZ0DdkmM5NlarcqQ/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-ch">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- CapCut -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#0a0a0a,#1a1a1a);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#161823"/><path d="M14 16h8v16h-8zM26 16h8v16h-8z" fill="white"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">CapCut PC</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);">Free</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">AI Edit</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-cc">Chỉnh sửa video nhanh với AI • auto captions, effects, transitions xu hướng TikTok/Reels</p>
+        <a href="https://www.mediafire.com/file/84d707e0b4807c4/CAPCUT+FREE.zip/file" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-cc">Tải xuống</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Section: 3D & CAD -->
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px;" class="sp-scroll-reveal" id="sp3DTitle">
+      <span style="background:linear-gradient(135deg,#ec4899,#a855f7);width:4px;height:22px;border-radius:2px;display:inline-block;flex-shrink:0;"></span>
+      🧊 3D, CAD & Utilities
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:60px;">
+
+      <!-- SketchUp -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#0f4c2a,#1a7a42);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#0085D2"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="900" font-family="Arial">Su</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">SketchUp Pro</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(0,133,210,0.15);color:#0085D2;">3D</span>
+              <span class="dl-tag" style="background:rgba(16,185,129,0.12);color:#34d399;">Architecture</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-su">Mô hình 3D kiến trúc và nội thất trực quan • dễ học, mạnh mẽ cho designer và architect</p>
+        <a href="https://drive.google.com/file/d/1yhIvNRrp58kRUnE5LjjHDGL8XMrL4M1c/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-su">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- Maya -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#1a2a0a,#2d4a10);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#3CB5A8"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="16" font-weight="900" font-family="Arial">M</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Autodesk Maya</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(60,181,168,0.15);color:#3CB5A8;">3D Pro</span>
+              <span class="dl-tag" style="background:rgba(168,85,247,0.12);color:#c084fc;">VFX</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-maya">3D modeling, rigging, animation và VFX cấp độ Hollywood • chuẩn ngành điện ảnh & game</p>
+        <a href="https://drive.google.com/file/d/1SDWrYO2SXAINXSJk-hH-p-LQMJZbnPBJ/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-maya">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- AutoCAD -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#1a0000,#3d0000);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#DC2626"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="12" font-weight="900" font-family="Arial">CAD</text></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">AutoCAD</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(220,38,38,0.15);color:#f87171;">CAD</span>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);color:#818cf8;">Engineering</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-cad">Thiết kế kỹ thuật 2D/3D chính xác • kiến trúc, cơ khí, điện, xây dựng và quy hoạch</p>
+        <a href="https://drive.google.com/file/d/1ICjpemk-kw5KCCMEnJZLnRoQ8aq8fKsN/view?usp=sharing" target="_blank" class="dl-btn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-cad">Tải xuống</span>
+        </a>
+      </div>
+
+      <!-- PC Optimizer -->
+      <div class="dl-card sp-scroll-reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div class="dl-icon-box" style="background:linear-gradient(135deg,#0a1a0a,#0f3010);">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#10b981"/><path d="M24 8l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="white"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">NTXV PC Optimizer</div>
+            <div style="display:flex;gap:6px;">
+              <span class="dl-tag" style="background:rgba(16,185,129,0.15);color:#10b981;">Exclusive</span>
+              <span class="dl-tag" style="background:rgba(99,241,138,0.12);color:#6ee7b7;">Boost</span>
+            </div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:16px;line-height:1.5;" id="spDesc-opt">Tối ưu hóa PC do NTXV phát triển • tắt tiến trình thừa, High Performance mode, giảm độ trễ tối đa</p>
+        <a href="https://drive.google.com/drive/folders/18TBQVn5dgS2s5zkX8HL_DLIVZAuU6jlt?usp=drive_link" target="_blank" class="dl-btn" style="background:linear-gradient(135deg,#059669,#10b981);">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="spDlBtn-opt">Tải xuống</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Note banner -->
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(168,85,247,0.08));border:1px solid rgba(99,102,241,0.25);border-radius:16px;padding:20px 24px;display:flex;align-items:flex-start;gap:14px;" class="sp-scroll-reveal">
+      <span style="font-size:22px;flex-shrink:0;">📌</span>
+      <div>
+        <p style="color:rgba(255,255,255,0.55);font-size:13px;line-height:1.7;" id="spNote">Tất cả link tải được dẫn đến Google Drive của NTXV. Nếu link hỏng, hãy liên hệ Zalo <strong style="color:#a78bfa;">0984315043</strong> để được cập nhật link mới nhất. Thay <code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-size:11px;">YOUR_GOOGLE_DRIVE_LINK</code> bằng link thật của bạn.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TỐI ƯU SUBPAGE PANEL ====== -->
+<div id="optimizePanel">
+  <!-- Sticky Nav  •  giống subpagePanel -->
+  <nav class="sp-nav" style="position:relative;z-index:10;">
+    <a href="#" class="text-xl font-bold gradient-text" style="font-family:'Space Grotesk',sans-serif;text-decoration:none;">NTXV • Tối Ưu PC</a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="opThemeToggle" title="Chọn giao diện" onclick="document.getElementById('themeToggle').click()" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.2);color:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button onclick="document.getElementById('payNowPopup').classList.add('show')" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#6366f1,#a855f7);border:none;color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Thanh toán</button>
+      <button onclick="closeOptimizeSubpage()" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">✕ Đóng</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div style="position:relative;z-index:1;text-align:center;padding:80px 24px 40px;max-width:700px;margin:0 auto;">
+    <div style="display:inline-block;background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.15));border:1px solid rgba(16,185,129,0.3);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700;color:#10b981;letter-spacing:1.5px;margin-bottom:20px;">⚡ TĂNG HIỆU NĂNG PC</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;" class="gradient-text">Tối Ưu Hóa PC</h1>
+    <p style="color:rgba(255,255,255,0.5);font-size:16px;line-height:1.6;max-width:500px;margin:0 auto;">Công cụ tối ưu do NTXV phát triển • tăng FPS, giảm lag, nâng cấp hiệu năng toàn diện</p>
+  </div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 80px;">
+
+    <!-- Main Download Card -->
+    <div class="dl-card sp-scroll-reveal" style="margin-bottom:24px;">
+      <div style="position:absolute;top:0;right:0;width:180px;height:180px;background:radial-gradient(circle,rgba(16,185,129,0.1) 0%,transparent 70%);pointer-events:none;"></div>
+      <div style="display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;position:relative;z-index:1;">
+        <div class="dl-icon-box" style="background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 8px 24px rgba(16,185,129,0.3);font-size:28px;">⚡</div>
+        <div style="flex:1;min-width:200px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:white;margin:0;">NTXV PC Optimizer</h3>
+            <span class="dl-tag" style="background:linear-gradient(135deg,#059669,#10b981);color:white;border:none;">EXCLUSIVE</span>
+          </div>
+          <p style="font-size:14px;line-height:1.7;margin-bottom:16px;">Phần mềm tối ưu hóa PC do NTXV phát triển. Tự động tắt tiến trình nền, bật High Performance mode, giảm input lag, tối ưu RAM &amp; CPU • tăng FPS đáng kể trong game.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+            <span class="dl-tag" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#10b981;">🎯 Tăng FPS</span>
+            <span class="dl-tag" style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);color:#06b6d4;">⚡ Giảm Lag</span>
+            <span class="dl-tag" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#818cf8;">🔧 High Performance</span>
+            <span class="dl-tag" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:#c084fc;">💾 Tối ưu RAM</span>
+          </div>
+          <a href="https://drive.google.com/drive/folders/18TBQVn5dgS2s5zkX8HL_DLIVZAuU6jlt?usp=drive_link" target="_blank" class="dl-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Tải về miễn phí
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:white;margin-bottom:14px;display:flex;align-items:center;gap:10px;" class="sp-scroll-reveal">
+      <span style="background:linear-gradient(135deg,#6366f1,#a855f7);width:4px;height:20px;border-radius:2px;display:inline-block;"></span>
+      Tính năng nổi bật
+    </h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:28px;">
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">🚀</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">Boost FPS Tức Thì</h4><p style="font-size:13px;line-height:1.6;margin:0;">Tắt background apps, giải phóng CPU &amp; GPU ngay lập tức trong game.</p></div>
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">⚡</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">High Performance Mode</h4><p style="font-size:13px;line-height:1.6;margin:0;">Chuyển chế độ hiệu năng cao, loại bỏ giới hạn tốc độ CPU của Windows.</p></div>
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">🎯</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">Giảm Input Lag</h4><p style="font-size:13px;line-height:1.6;margin:0;">Tối ưu hệ thống, chuột &amp; bàn phím phản hồi nhanh và mượt hơn.</p></div>
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">💾</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">Dọn RAM Tự Động</h4><p style="font-size:13px;line-height:1.6;margin:0;">Xóa cache không cần thiết, giải phóng RAM cho game hoạt động tốt hơn.</p></div>
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">🛡️</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">An Toàn 100%</h4><p style="font-size:13px;line-height:1.6;margin:0;">Không can thiệp file hệ thống, không chỉnh registry nguy hiểm.</p></div>
+      <div class="dl-card sp-scroll-reveal"><div style="font-size:26px;margin-bottom:10px;">🔄</div><h4 style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:6px;">Cập Nhật Liên Tục</h4><p style="font-size:13px;line-height:1.6;margin:0;">Luôn cập nhật theo từng phiên bản Windows mới nhất.</p></div>
+    </div>
+
+    <!-- Tips -->
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:white;margin-bottom:14px;display:flex;align-items:center;gap:10px;" class="sp-scroll-reveal">
+      <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);width:4px;height:20px;border-radius:2px;display:inline-block;"></span>
+      Mẹo tối ưu thêm
+    </h3>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+      <div class="dl-card sp-scroll-reveal" style="flex-direction:row;display:flex;align-items:flex-start;gap:12px;padding:14px 18px;"><span style="font-size:18px;flex-shrink:0;">💡</span><div style="font-size:13px;line-height:1.6;"><strong style="color:#fbbf24;">Đóng Discord Overlay</strong> • Tắt overlay khi chơi game giúp tăng FPS đáng kể.</div></div>
+      <div class="dl-card sp-scroll-reveal" style="flex-direction:row;display:flex;align-items:flex-start;gap:12px;padding:14px 18px;"><span style="font-size:18px;flex-shrink:0;">💡</span><div style="font-size:13px;line-height:1.6;"><strong style="color:#818cf8;">Update Driver</strong> • Luôn cập nhật driver GPU (NVIDIA/AMD) lên phiên bản mới nhất.</div></div>
+      <div class="dl-card sp-scroll-reveal" style="flex-direction:row;display:flex;align-items:flex-start;gap:12px;padding:14px 18px;"><span style="font-size:18px;flex-shrink:0;">💡</span><div style="font-size:13px;line-height:1.6;"><strong style="color:#10b981;">Dùng SSD</strong> • Cài game trên SSD thay HDD để giảm loading time và stutter.</div></div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="dl-card sp-scroll-reveal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <span style="font-size:28px;flex-shrink:0;">🎮</span>
+      <div style="flex:1;min-width:200px;"><p style="font-size:13px;line-height:1.7;margin:0;">Cần hỗ trợ hoặc gặp lỗi? Liên hệ Zalo <strong style="color:#a78bfa;">0984315043</strong> để được hỗ trợ miễn phí.</p></div>
+      <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn">Liên hệ Zalo</a>
+    </div>
+
+  </div>
+</div>
+<!-- ====== DỊCH VỤ PANEL ====== -->
+<div id="dichVuPanel">
+  <!-- Sticky Nav  •  giống subpagePanel -->
+  <nav class="sp-nav" style="position:relative;z-index:10;">
+    <a href="#" class="text-xl font-bold gradient-text" style="font-family:'Space Grotesk',sans-serif;text-decoration:none;">NTXV • Dịch Vụ</a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="dvThemeToggle" title="Chọn giao diện" onclick="document.getElementById('themeToggle').click()" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.2);color:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button onclick="document.getElementById('payNowPopup').classList.add('show')" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#6366f1,#a855f7);border:none;color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Thanh toán</button>
+      <button onclick="closeDichVuPanel()" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">✕ Đóng</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div style="position:relative;z-index:1;text-align:center;padding:80px 24px 40px;max-width:700px;margin:0 auto;">
+    <div style="display:inline-block;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.15));border:1px solid rgba(99,102,241,0.3);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700;color:#a78bfa;letter-spacing:1.5px;margin-bottom:20px;">🛒 DỊCH VỤ NTXV</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;" class="gradient-text">Chọn Dịch Vụ</h1>
+    <p style="color:rgba(255,255,255,0.5);font-size:16px;line-height:1.6;max-width:500px;margin:0 auto;">Tất cả giá dựa trên 1.000 đơn vị • chọn danh mục bên dưới để xem chi tiết và đặt hàng</p>
+  </div>
+
+  <!-- Tab Selector -->
+  <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px;">
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:32px;flex-wrap:wrap;">
+      <button class="dv-tab active" id="dvTab1" onclick="switchDvTab('mxh')">📱 Tăng Tương Tác MXH</button>
+      <button class="dv-tab" id="dvTab2" onclick="switchDvTab('cheat')">🎮 Cheat Game</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 80px;">
+
+    <!-- ===== Pane 1: MXH Boost ===== -->
+    <div id="dvPane-mxh" class="dv-pane active">
+
+      <!-- Intro card -->
+      <div class="dl-card sp-scroll-reveal" style="margin-bottom:24px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;">
+        <div class="dl-icon-box" style="background:linear-gradient(135deg,#6366f1,#a855f7);font-size:26px;box-shadow:0 8px 24px rgba(99,102,241,0.3);">📱</div>
+        <div style="flex:1;min-width:200px;">
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:800;color:white;margin:0 0 6px;">Tăng Tương Tác Mạng Xã Hội</h3>
+          <p style="font-size:14px;line-height:1.7;margin-bottom:14px;">Dịch vụ tăng follow, like, view, bình luận, reaction cho Facebook, TikTok, YouTube, Telegram, Spotify, Shopee • bảo hành rõ ràng, tốc độ nhanh.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="dl-tag" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:#60a5fa;">📘 Facebook</span>
+            <span class="dl-tag" style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.25);color:#f472b6;">🎵 TikTok</span>
+            <span class="dl-tag" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#f87171;">▶️ YouTube</span>
+            <span class="dl-tag" style="background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.25);color:#38bdf8;">✈️ Telegram</span>
+            <span class="dl-tag" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);color:#4ade80;">🎵 Spotify</span>
+            <span class="dl-tag" style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.25);color:#fb923c;">🛍️ Shopee</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boost order panel inline -->
+      <div class="sp-scroll-reveal" style="margin-bottom:20px;">
+        <div id="dvBoostPanel" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:20px;padding:24px;">
+
+          <!-- Platform tabs -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="dvPlatformTabs">
+            <button class="dv-platform-btn active" data-platform="facebook" onclick="dvSelectPlatform(this)">📘 Facebook</button>
+            <button class="dv-platform-btn" data-platform="tiktok" onclick="dvSelectPlatform(this)">🎵 TikTok</button>
+            <button class="dv-platform-btn" data-platform="youtube" onclick="dvSelectPlatform(this)">▶️ YouTube</button>
+            <button class="dv-platform-btn" data-platform="telegram" onclick="dvSelectPlatform(this)">✈️ Telegram</button>
+            <button class="dv-platform-btn" data-platform="spotify" onclick="dvSelectPlatform(this)">🎵 Spotify</button>
+            <button class="dv-platform-btn" data-platform="shopee" onclick="dvSelectPlatform(this)">🛍️ Shopee</button>
+          </div>
+
+          <!-- Category dropdown -->
+          <div style="margin-bottom:16px;position:relative;">
+            <label style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;display:block;margin-bottom:8px;">Danh mục</label>
+            <div id="dvCategoryWrap" style="position:relative;">
+              <button id="dvCategoryBtn" onclick="toggleDvCategoryDrop()" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:white;font-size:14px;font-weight:600;cursor:pointer;text-align:left;">
+                <span id="dvCategoryText">Tăng Like Bài Viết</span>
+                <svg id="dvCatChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;transition:transform 0.25s;"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="dvCategoryDropdown" style="position:absolute;top:calc(100%+6px);left:0;right:0;background:#12122a;border:1px solid rgba(255,255,255,0.12);border-radius:14px;overflow-y:auto;max-height:0;opacity:0;pointer-events:none;transition:max-height 0.3s,opacity 0.2s;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.5);"></div>
+            </div>
+          </div>
+
+          <!-- Service list -->
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;display:block;margin-bottom:8px;">Dịch vụ (1.000 đơn vị)</label>
+            <div id="dvServiceList" style="max-height:320px;overflow-y:auto;padding-right:4px;"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;display:block;margin-bottom:8px;">Số lượng (đơn vị 1.000)</label>
+            <input type="number" id="dvQuantity" value="1" min="1" max="100" style="width:100%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:white;font-size:14px;font-weight:600;outline:none;" oninput="dvUpdateTotal()">
+          </div>
+
+          <!-- Total + Buy -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:1px;opacity:0.45;text-transform:uppercase;margin-bottom:4px;">Tổng tiền</div>
+              <div id="dvTotalPrice" style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;" class="gradient-text"> • </div>
+            </div>
+            <button class="dl-btn" style="padding:12px 28px;font-size:14px;" onclick="dvBuyNow()">
+              Đặt hàng ngay
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Note -->
+      <div class="dl-card sp-scroll-reveal" style="display:flex;align-items:flex-start;gap:12px;padding:16px 20px;">
+        <span style="font-size:20px;flex-shrink:0;">ℹ️</span>
+        <p style="font-size:13px;line-height:1.7;margin:0;">Tất cả giá hiển thị dựa trên mỗi <strong>1.000 đơn vị</strong>. Ví dụ: chọn 1.000 like, 1.000 follow... Liên hệ Zalo <strong style="color:#a78bfa;">0984315043</strong> để được tư vấn cụ thể.</p>
+      </div>
+    </div><!-- end dvPane-mxh -->
+
+    <!-- ===== Pane 2: Cheat Game ===== -->
+    <div id="dvPane-cheat" class="dv-pane">
+      <!-- Intro card -->
+      <div class="dl-card sp-scroll-reveal" style="margin-bottom:24px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;">
+        <div class="dl-icon-box" style="background:linear-gradient(135deg,#f59e0b,#ef4444);font-size:26px;box-shadow:0 8px 24px rgba(245,158,11,0.3);">🎮</div>
+        <div style="flex:1;min-width:200px;">
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:800;color:white;margin:0 0 6px;">Dịch Vụ Cheat Game</h3>
+          <p style="font-size:14px;line-height:1.7;margin-bottom:14px;">Cheat Free Fire cao cấp • bypass anticheat, cập nhật sau mỗi bản vá, bảo vệ tài khoản tuyệt đối. Tốc độ nhanh, ổn định.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="dl-tag" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;">🔥 Free Fire</span>
+            <span class="dl-tag" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#f87171;">🛡️ Anti-ban</span>
+            <span class="dl-tag" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#34d399;">Cập nhật liên tục</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cheat products -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+
+        <!-- Aimbot NTXV -->
+        <div class="dl-card sp-scroll-reveal">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="dl-icon-box" style="background:linear-gradient(135deg,#7c3aed,#ec4899);font-size:22px;width:44px;height:44px;">🎯</div>
+            <div>
+              <h4 style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:white;margin:0;">Aimbot NTXV (PC)</h4>
+              <span class="dl-tag" style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.25);color:#f472b6;font-size:10px;">PREMIUM</span>
+            </div>
+          </div>
+          <p style="font-size:13px;line-height:1.6;margin-bottom:4px;">Aimbot safe • Định vị ESP vật phẩm, súng. Phiên bản cực kỳ ổn định, cập nhật thường xuyên và an toàn 100% khi bạn chơi đúng cách.</p>
+          <p style="font-size:11px;color:rgba(167,139,250,0.8);font-weight:600;margin-bottom:14px;">Ghi chú: Aimbot safe</p>
+          <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn" style="width:100%;justify-content:center;box-sizing:border-box;">Liên hệ mua</a>
+        </div>
+
+        <!-- ESP Phantom -->
+        <div class="dl-card sp-scroll-reveal">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="dl-icon-box" style="background:linear-gradient(135deg,#0891b2,#6366f1);font-size:22px;width:44px;height:44px;">👁️</div>
+            <div>
+              <h4 style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:white;margin:0;">ESP Phantom (PC)</h4>
+              <span class="dl-tag" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#818cf8;font-size:10px;">POPULAR</span>
+            </div>
+          </div>
+          <p style="font-size:13px;line-height:1.6;margin-bottom:14px;">Hiển thị vị trí địch xuyên tường, thông tin máu và vũ khí • ổn định mọi phiên bản game.</p>
+          <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn" style="width:100%;justify-content:center;box-sizing:border-box;">Liên hệ mua</a>
+        </div>
+
+        <!-- Speed Hack -->
+        <div class="dl-card sp-scroll-reveal">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="dl-icon-box" style="background:linear-gradient(135deg,#d97706,#dc2626);font-size:22px;width:44px;height:44px;">⚡</div>
+            <div>
+              <h4 style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:white;margin:0;">Speed + Anticheat</h4>
+              <span class="dl-tag" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;font-size:10px;">HOT</span>
+            </div>
+          </div>
+          <p style="font-size:13px;line-height:1.6;margin-bottom:14px;">Tăng tốc độ di chuyển, bảo vệ bằng lớp anticheat riêng • an toàn tối đa khi sử dụng.</p>
+          <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn" style="width:100%;justify-content:center;box-sizing:border-box;">Liên hệ mua</a>
+        </div>
+
+        <!-- Combo Full -->
+        <div class="dl-card sp-scroll-reveal">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="dl-icon-box" style="background:linear-gradient(135deg,#7c3aed,#f59e0b);font-size:22px;width:44px;height:44px;">🏆</div>
+            <div>
+              <h4 style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:white;margin:0;">Combo Full Pack</h4>
+              <span class="dl-tag" style="background:linear-gradient(135deg,#7c3aed,#f59e0b);color:white;border:none;font-size:10px;">BEST VALUE</span>
+            </div>
+          </div>
+          <p style="font-size:13px;line-height:1.6;margin-bottom:14px;">Trọn bộ Aimbot + ESP + Speed + Anticheat. Tiết kiệm hơn mua lẻ, hỗ trợ ưu tiên 24/7.</p>
+          <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn" style="width:100%;justify-content:center;box-sizing:border-box;background:linear-gradient(135deg,#7c3aed,#f59e0b);">Liên hệ mua</a>
+        </div>
+
+      </div>
+
+      <!-- Zalo CTA -->
+      <div class="dl-card sp-scroll-reveal" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:28px;flex-shrink:0;">🔒</span>
+        <div style="flex:1;min-width:200px;"><p style="font-size:13px;line-height:1.7;margin:0;">Tất cả sản phẩm được hỗ trợ kỹ thuật 24/7. Liên hệ Zalo <strong style="color:#a78bfa;">0984315043</strong> để nhận báo giá và demo.</p></div>
+        <a href="https://zalo.me/0984315043" target="_blank" class="dl-btn">Liên hệ Zalo</a>
+      </div>
+
+    </div><!-- end dvPane-cheat -->
+
+  </div>
+</div>
+
+<!-- ====== BLOG SUBPAGE ====== -->
+<div id="blogSubpage" class="subpage-panel" style="position:fixed;inset:0;z-index:9000;overflow-y:auto;transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);opacity:0;background:linear-gradient(135deg,#0a0a0f 0%,#1a1a2e 50%,#0f0f1a 100%);">
+  <nav class="sp-nav" style="position:sticky;top:0;z-index:10;">
+    <a href="#" class="text-xl font-bold gradient-text" style="font-family:'Space Grotesk',sans-serif;text-decoration:none;">NTXV • Blog</a>
+    <button onclick="closeBlogSubpage()" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">✕ Đóng</button>
+  </nav>
+  <div style="max-width:800px;margin:0 auto;padding:60px 24px 100px;text-align:center;">
+    <div style="display:inline-block;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(168,85,247,0.15));border:1px solid rgba(99,102,241,0.3);border-radius:999px;padding:6px 18px;font-size:12px;font-weight:700;color:#a78bfa;letter-spacing:1.5px;margin-bottom:20px;">📝 BLOG NTXV</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;margin-bottom:16px;" class="gradient-text">Chia Sẻ Kiến Thức</h1>
+    <p style="color:rgba(255,255,255,0.45);font-size:16px;line-height:1.6;max-width:500px;margin:0 auto 60px;">Nơi mình chia sẻ kiến thức về lập trình, thiết kế, hacking và những thứ hay ho khác.</p>
+
+    <!-- Coming Soon Card -->
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:60px 40px;display:flex;flex-direction:column;align-items:center;gap:20px;">
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 12px 40px rgba(99,102,241,0.4);">📝</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;color:white;margin:0;">Đang chuẩn bị nội dung...</h2>
+      <p style="color:rgba(255,255,255,0.45);font-size:15px;line-height:1.7;max-width:400px;margin:0;">Mình đang viết những bài blog đầu tiên. Quay lại sớm nhé • sẽ có nhiều bài viết hay về dev, design và cheat game!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;">
+        <span style="padding:6px 16px;border-radius:999px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#818cf8;font-size:13px;font-weight:600;">🧑‍💻 Lập trình</span>
+        <span style="padding:6px 16px;border-radius:999px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:#c084fc;font-size:13px;font-weight:600;">🎨 Design</span>
+        <span style="padding:6px 16px;border-radius:999px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;font-size:13px;font-weight:600;">🎮 Cheat Game</span>
+        <span style="padding:6px 16px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#34d399;font-size:13px;font-weight:600;">📱 Social Media</span>
+      </div>
+      <a href="https://zalo.me/0984315043" target="_blank" style="margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:999px;background:linear-gradient(135deg,#6366f1,#a855f7);border:none;color:white;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.3s;box-shadow:0 8px 24px rgba(99,102,241,0.35);" onmouseover="this.style.transform='translateY(-2px) scale(1.03)'" onmouseout="this.style.transform='none'">💬 Theo dõi qua Zalo</a>
+    </div>
+  </div>
+</div>
+
+<!-- ====== YOUTUBE VIDEO MODAL ====== -->
+<div id="ytModal" style="display:none;position:fixed;inset:0;z-index:9999999;background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.3s ease;" onclick="if(event.target===this)closeYTModal()">
+  <div style="position:relative;width:100%;max-width:860px;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.8),0 0 60px rgba(99,102,241,0.2);animation:scaleIn 0.35s cubic-bezier(0.34,1.56,0.64,1);">
+    <button onclick="closeYTModal()" style="position:absolute;top:12px;right:12px;z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.2);color:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;backdrop-filter:blur(8px);" onmouseover="this.style.background='rgba(255,60,60,0.7)'" onmouseout="this.style.background='rgba(0,0,0,0.7)'">✕</button>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+<iframe id="ytIframe" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" src="" allow="autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PROJECT DETAIL SUBPAGE ====== -->
+<script src="./project-data.js"></script>
+<script>
+(function(){
+  const grid=document.getElementById('featuredProjectsGrid');
+  const payload=window.NTXV_PROJECT_DATA;
+  if(!grid||!payload||!Array.isArray(payload.items)) return;
+  const detailIcon='<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>';
+  const demoIcon='<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
+  const escapeHtml=(text)=>String(text||'').replace(/[&<>"']/g,(char)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[char]));
+  grid.innerHTML=payload.items.map((item,index)=>{
+    const tags=(item.tags||[]).map(tag=>`<span class="px-2 py-1 rounded-md ${tag.className||'bg-white/10 text-white text-xs'}">${escapeHtml(tag.label)}</span>`).join('');
+    let demo='';
+    if(item.demoType==='lightbox'){
+      demo=`<a href="#" onclick="event.preventDefault();openImgLightbox('${escapeHtml(item.image)}','${escapeHtml(item.imageAlt||item.title)}')" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow">${demoIcon}Demo</a>`;
+    }else if(item.demoType==='youtube'){
+      demo=`<button onclick="event.preventDefault();openYTModal('${escapeHtml(item.demoUrl||'')}')" class="text-red-400 hover:text-red-300 text-sm flex items-center gap-1 text-glow" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;">${demoIcon}<span data-vi="Xem video" data-en="Watch Video">Xem video</span></button>`;
+    }else if(item.demoUrl){
+      demo=`<a href="${escapeHtml(item.demoUrl)}" class="text-indigo-400 hover:text-indigo-300 text-sm flex items-center gap-1 text-glow">${demoIcon}Demo</a>`;
+    }
+    let detail='';
+    if(item.detailUrl){
+      detail=`<a href="${escapeHtml(item.detailUrl)}" target="_blank" rel="noopener" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow">${detailIcon}<span data-vi="Chi tiết" data-en="Details">Chi tiết</span></a>`;
+    }else if(item.detailAction){
+      detail=`<a href="#" onclick="event.preventDefault();${item.detailAction}" class="text-purple-400 hover:text-purple-300 text-sm flex items-center gap-1 text-glow">${detailIcon}<span data-vi="Chi tiết" data-en="Details">Chi tiết</span></a>`;
+    }
+    const actions=[demo,detail].filter(Boolean).join('');
+    const delay=index===0?'':index===1?' delay-200':index===2?' delay-300':' delay-400';
+    const previewAction=item.demoType==='youtube'
+      ? `openYTModal('${escapeHtml(item.demoUrl||'')}')`
+      : `openImgLightbox('${escapeHtml(item.image)}','${escapeHtml(item.imageAlt||item.title)}')`;
+    return `<div class="project-card card-glow rounded-2xl bg-white/5 border border-white/10 overflow-hidden animate-fade-in-up${delay}" data-animate><div class="h-48 w-full overflow-hidden" style="cursor:zoom-in;" onclick="${previewAction}"><img src="${escapeHtml(item.image)}" class="project-image w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#1e1040,#3d1a6e,#0a0a1e)'"></div><div class="p-6"><div class="flex items-center gap-2 mb-3">${tags}</div><h3 class="text-xl font-semibold mb-2 text-glow">${escapeHtml(item.title)}</h3><p class="text-gray-400 text-sm mb-4 text-glow">${escapeHtml(item.desc)}</p><div class="flex gap-3">${actions}</div></div></div>`;
+  }).join('');
+})();
+</script>
+<div id="projectDetailPage" style="position:fixed;inset:0;z-index:9100;overflow-y:auto;transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);opacity:0;background:linear-gradient(135deg,#0a0a0f 0%,#1a1a2e 50%,#0f0f1a 100%);">
+  <nav class="sp-nav" style="position:sticky;top:0;z-index:10;">
+    <a href="#" class="text-xl font-bold gradient-text" style="font-family:'Space Grotesk',sans-serif;text-decoration:none;" id="pdNavTitle">NTXV &bull; Project Detail</a>
+    <button onclick="closeProjectDetail()" style="display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-vi="&#10005; &#272;&oacute;ng" data-en="&#10005; Close">&#10005; &#272;&oacute;ng</button>
+  </nav>
+  <div id="pdContent" style="max-width:900px;margin:0 auto;padding:40px 24px 100px;"></div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script src="auto-update.js"></script>
+<script src="ui-guard.js?v=20260408-1"></script>
+<script src="index7.js?v=20260406-direct"></script>
+</body>
+</html>
+
+

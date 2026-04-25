@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV • Repair Windows Tools</title>
+  <meta name="description" content="Bộ công cụ Repair Windows giúp sửa lỗi, tối ưu và xử lý nhanh các vấn đề thường gặp trên máy tính. Tải trực tiếp, thao tác gọn và dễ sử dụng.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <script src="repair-data.js"></script>
+  <style>
+    .repair-banner-wrap{width:min(960px,calc(100vw - 48px));margin:22px auto 0;padding:0}
+    .repair-banner{position:relative;overflow:visible;aspect-ratio:1672 / 941;border-radius:0;border:0;background:url("../repair window.webp") center center/contain no-repeat;box-shadow:none}
+    .section-wrap{max-width:1520px}
+    .repair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .repair-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0;width:100%;padding:0;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(32,26,66,.92),rgba(16,14,40,.96));box-shadow:var(--shadow-lg)}
+    .repair-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 58%)}
+    .repair-media{display:flex;align-items:flex-start;justify-content:center;padding:16px 16px 0}
+    .repair-media-inner{width:100%;border-radius:24px;overflow:hidden}
+    .repair-thumb{width:100%;height:220px;object-fit:contain;object-position:center center;display:block;border-radius:24px}
+    .repair-body{display:flex;flex:1;flex-direction:column;gap:16px;padding:22px}
+    .repair-card h3{margin:0;font-family:"Space Grotesk",sans-serif;font-size:1.35rem;line-height:1.2}
+    .repair-card p{margin:0;color:var(--text-muted);line-height:1.65;font-size:1.02rem;min-height:68px}
+    .repair-card .primary-btn{width:100%;margin-top:auto}
+    @media (max-width:860px){.repair-grid{grid-template-columns:1fr}.repair-thumb{height:220px}}
+  </style>
+</head>
+<body>
+  <div class="subpage-shell">
+    <nav class="subpage-nav">
+      <a class="brand-link gradient-text" href="../">NTXV • Repair Windows Tools</a>
+      <div class="nav-actions">
+        <a class="ghost-btn" href="../phan-mem/">Về phần mềm</a>
+        <a class="ghost-btn" href="../">Về trang chủ</a>
+      </div>
+    </nav>
+    <section class="repair-banner-wrap">
+      <div class="repair-banner" aria-label="Banner repair windows"></div>
+    </section>
+    <header class="hero">
+      <span class="eyebrow">Windows Repair</span>
+      <h1>Repair Windows</h1>
+      <p>Tổng hợp 8 công cụ sửa lỗi Windows giúp dọn rác, khắc phục sự cố hệ thống và xử lý nhanh các lỗi thường gặp. Tải trực tiếp và dùng ngay khi cần.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#repairGrid">Xem toàn bộ công cụ</a>
+      </div>
+    </header>
+    <main class="section-wrap">
+      <section class="section-block">
+        <div class="block-head">
+          <div>
+            <h2 class="section-heading" style="margin:0;">Repair Windows Toolkit</h2>
+            <p>Danh sách 8 công cụ được sắp xếp rõ ràng để bạn chọn đúng tool, tải trực tiếp và xử lý lỗi Windows nhanh hơn.</p>
+          </div>
+        </div>
+        <div class="repair-grid" id="repairGrid"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function(){
+      function fileSrc(path){
+        return encodeURI(path).replace(/#/g,'%23');
+      }
+      function directDownload(url){
+        const match = String(url).match(/\/d\/([^/]+)/);
+        return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : url;
+      }
+      const repairTools=(window.NTXV_REPAIR_DATA&&Array.isArray(window.NTXV_REPAIR_DATA.items))?window.NTXV_REPAIR_DATA.items:[];
+      function renderRepairCard(item){
+        return `<article class="repair-card"><div class="repair-media"><img class="repair-thumb" src="${fileSrc(item.icon)}" alt="${item.name}" loading="lazy" decoding="async"></div><div class="repair-body"><h3>${item.name}</h3><p>${item.desc}</p><a class="primary-btn" href="${directDownload(item.href)}" rel="noreferrer" download>${item.buttonText||'Tải trực tiếp'}</a></div></article>`;
+      }
+      function renderRepairCardRounded(item){
+        return `<article class="repair-card"><div class="repair-media"><div class="repair-media-inner"><img class="repair-thumb" src="${fileSrc(item.icon)}" alt="${item.name}" loading="lazy" decoding="async"></div></div><div class="repair-body"><h3>${item.name}</h3><p>${item.desc}</p><a class="primary-btn" href="${directDownload(item.href)}" rel="noreferrer" download>${item.buttonText||'Tải trực tiếp'}</a></div></article>`;
+      }
+      document.getElementById('repairGrid').innerHTML=repairTools.map(renderRepairCardRounded).join('');
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV • Tăng tương tác</title>
+  <meta name="description" content="Trang dịch vụ tăng tương tác mạng xã hội độc lập của NTXV.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <style>
+    .tt-banner-wrap{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0}
+    .tt-banner{position:relative;overflow:hidden;aspect-ratio:2560 / 560;border-radius:0;border:1px solid var(--border-soft);background:linear-gradient(180deg,rgba(10,8,24,.04),rgba(10,8,24,.08)),url("../TANG TUONC TAC.webp") center center/cover no-repeat,linear-gradient(135deg,rgba(99,102,241,.24),rgba(217,70,239,.18));box-shadow:var(--shadow-lg)}
+    .select-field,.number-field{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;font-weight:600}
+    .select-field option{background:#17132f;color:#f3edff;font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;font-weight:600}
+  </style>
+</head>
+<body id="boostPage">
+  <div class="subpage-shell">
+    <nav class="subpage-nav">
+      <a class="brand-link gradient-text" href="../">NTXV • Tăng tương tác</a>
+      <div class="nav-actions">
+        <a class="ghost-btn" href="../">Về trang chủ</a>
+      </div>
+    </nav>
+
+    <section class="tt-banner-wrap"><div class="tt-banner" aria-label="Banner tăng tương tác"></div></section>
+
+    <header class="hero"></header>
+
+    <main class="section-wrap">
+      <div class="boost-layout">
+        <section class="surface-card">
+          <h2 class="section-heading" style="margin-top:0;">Chọn nền tảng và gói phù hợp</h2>
+          <p class="helper-text" style="margin-top:0;">Hỗ trợ nhiều nền tảng phổ biến như Facebook, TikTok, Instagram, YouTube, Telegram, Spotify và Shopee. Mức giá được hiển thị minh bạch theo mỗi <strong>1.000 người</strong>.</p>
+
+          <div class="platform-tabs" id="platformTabs"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="categorySelect">Danh mục</label>
+            <select class="select-field" id="categorySelect"></select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Gói dịch vụ</span>
+            <div class="service-list" id="serviceList"></div>
+          </div>
+        </section>
+
+        <aside class="order-card" id="order-panel">
+          <h2 class="section-heading" style="margin-top:0;">Tóm tắt đơn hàng</h2>
+
+          <div class="field-group">
+            <label class="field-label" for="quantityInput">Số lượng</label>
+            <input class="number-field" id="quantityInput" type="number" min="1" max="1000000" step="1" value="1000">
+          </div>
+
+          <div class="summary-line"><span>Nền tảng</span><strong id="summaryPlatform">Facebook</strong></div>
+          <div class="summary-line"><span>Danh mục</span><strong id="summaryCategory">-</strong></div>
+          <div class="summary-line"><span>Gói chọn</span><strong id="summaryService">-</strong></div>
+
+          <div class="total-box"><span class="total-label">Tổng dự kiến</span><div class="total-value gradient-text" id="totalValue">0đ</div></div>
+
+          <button class="primary-btn" id="openPaymentBtn" type="button" style="width:100%;">Thanh toán + mã QR</button>
+          <p class="helper-text" style="margin:16px 0 0;">Chỉ cần chọn đúng nền tảng, danh mục và số lượng mong muốn, hệ thống sẽ tự hiển thị gói phù hợp cùng tổng chi phí dự kiến. Đơn dưới 500 người sẽ không đủ điều kiện xử lý.</p>
+        </aside>
+      </div>
+    </main>
+
+  </div>
+
+  <div class="subpage-pay-modal" id="paymentModal" hidden>
+    <div class="subpage-pay-backdrop" data-close-payment></div>
+    <div class="subpage-pay-box">
+      <button class="subpage-pay-close" type="button" data-close-payment>✕</button>
+      <h3>Thanh toán</h3>
+      <p class="subpage-pay-sub">Quét mã QR để thanh toán đúng gói bạn đã chọn.</p>
+      <div class="subpage-pay-layout">
+        <div class="subpage-pay-qr"><img src="../qr.webp" alt="QR thanh toán NTXV" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div>
+          <div class="subpage-pay-summary" id="paymentSummary"></div>
+          <div class="subpage-pay-note">Chuyển khoản xong, chụp màn hình bill<br><strong>và gửi qua Facebook hoặc Zalo 0984315043</strong></div>
+          <div class="subpage-pay-actions">
+            <a class="primary-btn" id="afterPaymentFacebookBtn" href="https://www.facebook.com/nttne08/" target="_blank" rel="noreferrer" style="width:100%;">Gửi bill qua Facebook</a>
+            <button class="ghost-btn" type="button" data-copy-phone="0984315043" style="width:100%;">Copy số điện thoại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../subpages.js"></script>
+  <script>
+    (function () {
+      const allowSelector = '.allow-copy, [data-copy-phone]';
+      document.addEventListener('contextmenu', function (event) { if (event.target.closest(allowSelector)) return; event.preventDefault(); });
+      document.addEventListener('selectstart', function (event) { if (event.target.closest(allowSelector)) return; event.preventDefault(); });
+      document.addEventListener('dragstart', function (event) { if (event.target.closest(allowSelector)) return; event.preventDefault(); });
+      document.addEventListener('copy', function (event) { const selection = String(window.getSelection ? window.getSelection() : ''); const active = document.activeElement; if ((active && active.closest && active.closest(allowSelector)) || selection === '0984315043') return; event.preventDefault(); });
+      document.querySelectorAll('[data-copy-phone]').forEach(function (node) { node.addEventListener('click', function () { const phone = node.getAttribute('data-copy-phone') || ''; if (!phone) return; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(phone).catch(function () {}); } }); });
+    }());
+  </script>
+</body>
+</html>

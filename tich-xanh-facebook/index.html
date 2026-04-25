@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV • Dịch vụ Tích Xanh Facebook</title>
+  <meta name="description" content="Dịch vụ Tích Xanh Facebook với giao diện hiện đại, rõ giá và dễ chọn gói của NTXV.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <style>
+    .hero { display: none; }
+    .verify-banner-wrap {
+      width: min(960px, calc(100vw - 48px));
+      margin: 22px auto 0;
+      padding: 0;
+    }
+    .verify-banner-wrap + .hero + .verify-banner-wrap { display: none; }
+    .verify-banner {
+        position: relative;
+        overflow: visible;
+        aspect-ratio: 1672 / 941;
+        min-height: auto;
+        border-radius: 0;
+        border: 0;
+      background:
+        url("../tich xanh fb.webp") center center/contain no-repeat;
+      box-shadow: none;
+      display: flex;
+      align-items: flex-end;
+        margin: 0 0 26px;
+      }
+    .verify-banner::before {
+      content: none;
+    }
+    .verify-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+      gap: 28px;
+    }
+    .verify-left,
+    .verify-right {
+      padding: 28px;
+    }
+    .verify-left {
+      background: linear-gradient(180deg, rgba(27, 22, 57, 0.86), rgba(12, 12, 33, 0.92));
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .verify-right {
+      position: sticky;
+      top: 92px;
+      align-self: start;
+      background: linear-gradient(180deg, rgba(27, 22, 57, 0.9), rgba(12, 12, 33, 0.94));
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .verify-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.6rem;
+    }
+    .verify-title::before {
+      content: "";
+      width: 4px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
+      flex-shrink: 0;
+    }
+    .verify-sub {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+    .verify-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .verify-tab {
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-main);
+      min-height: 44px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .verify-tab:hover { transform: translateY(-2px); }
+    .verify-tab.active {
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.28);
+    }
+    .verify-field-label {
+      display: block;
+      margin: 0 0 10px;
+      color: rgba(245, 242, 255, 0.55);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .verify-select {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      outline: none;
+    }
+    .verify-select option {
+      background: #17132f;
+      color: #f3edff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .verify-services {
+      display: grid;
+      gap: 14px;
+    }
+    .verify-service {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      padding: 18px 18px 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .verify-service:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(168, 85, 247, 0.34);
+      box-shadow: 0 18px 40px rgba(11, 8, 31, 0.38);
+    }
+    .verify-service.active {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(99,102,241,0.08);
+      box-shadow: 0 18px 40px rgba(11, 8, 31, 0.42);
+    }
+    .verify-service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .verify-service-name {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .verify-service-price {
+      flex-shrink: 0;
+      color: #d1b1ff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+    .verify-service-desc {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+    .verify-service .primary-btn {
+      width: 100%;
+    }
+    .verify-summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+    .verify-summary-line strong {
+      color: var(--text-main);
+      text-align: right;
+    }
+    .verify-total {
+      margin: 22px 0;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+    }
+    .verify-total span {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(245, 242, 255, 0.55);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .verify-total strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .verify-note {
+      margin: 18px 0 0;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 980px) {
+      .verify-layout { grid-template-columns: 1fr; }
+      .verify-right { position: static; }
+    }
+    @media (max-width: 640px) {
+        .section-wrap { padding-left: 16px; padding-right: 16px; }
+        .verify-banner { min-height: auto; border-radius: 0; }
+      .verify-left, .verify-right { padding: 20px; border-radius: 22px; }
+      .verify-service-top { flex-direction: column; gap: 8px; }
+      .verify-total strong { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="subpage-shell">
+    <nav class="subpage-nav">
+      <a class="brand-link gradient-text" href="../">NTXV • Tích xanh Facebook</a>
+      <div class="nav-actions">
+        <a class="ghost-btn" href="../">Về trang chủ</a>
+      </div>
+    </nav>
+
+    <section class="verify-banner-wrap">
+      <div class="verify-banner" aria-label="Banner dịch vụ tích xanh Facebook"></div>
+    </section>
+
+    <header class="hero">
+      <span class="eyebrow">Dịch vụ Facebook</span>
+      <h1 class="gradient-text">Dịch vụ Tích Xanh Facebook rõ gói, dễ chọn và dễ theo dõi</h1>
+      <p>Danh sách dịch vụ được chia rõ theo từng nhu cầu, hiển thị giá minh bạch và thao tác chọn gói nhanh trên cả PC lẫn mobile.</p>
+    </header>
+
+    <section class="verify-banner-wrap">
+      <div class="verify-banner">
+        <div class="verify-banner-content">
+          <h2>Dịch vụ Facebook hiện đại, rõ giá và dễ thao tác</h2>
+          <p>Phù hợp cho cá nhân, chủ shop, người xây thương hiệu và những tài khoản cần xử lý nhanh các nhu cầu liên quan đến tích xanh, bảo vệ hoặc khôi phục tài khoản.</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="section-wrap">
+      <div class="verify-layout">
+        <section class="verify-left">
+          <h2 class="verify-title">Chọn nhóm dịch vụ và gói phù hợp</h2>
+          <p class="verify-sub">Danh sách được chia theo từng nhóm nhu cầu thực tế. Chỉ cần chọn đúng danh mục, hệ thống sẽ hiển thị ngay các gói tương ứng để bạn thao tác nhanh hơn.</p>
+
+          <div class="verify-tabs">
+            <button class="verify-tab active" type="button">Facebook</button>
+          </div>
+
+          <label class="verify-field-label" for="verifyCategory">Danh mục</label>
+          <select class="verify-select" id="verifyCategory"></select>
+
+          <label class="verify-field-label">Gói dịch vụ</label>
+          <div class="verify-services" id="verifyServices"></div>
+        </section>
+
+        <aside class="verify-right" id="order-panel">
+          <h2 class="verify-title">Tóm tắt đơn hàng</h2>
+
+          <div class="verify-summary-line">
+            <span>Nền tảng</span>
+            <strong>Facebook</strong>
+          </div>
+          <div class="verify-summary-line">
+            <span>Danh mục</span>
+            <strong id="summaryCategory">Tích xanh fanpage</strong>
+          </div>
+          <div class="verify-summary-line">
+            <span>Gói chọn</span>
+            <strong id="summaryService">Tích xanh fanpage new</strong>
+          </div>
+
+          <div class="verify-total">
+            <span>Giá niêm yết</span>
+            <strong class="gradient-text" id="summaryPrice">1.299.000đ</strong>
+          </div>
+
+          <button class="primary-btn" id="openPaymentBtn" type="button" style="width:100%;">Thanh toán + mã QR</button>
+          <p class="verify-note">Chỉ cần chọn đúng danh mục và gói mong muốn, hệ thống sẽ tự highlight dịch vụ đang chọn để bạn kiểm tra nhanh trước khi thanh toán.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="subpage-pay-modal" id="paymentModal" hidden>
+    <div class="subpage-pay-backdrop" data-close-payment></div>
+    <div class="subpage-pay-box">
+      <button class="subpage-pay-close" type="button" data-close-payment>×</button>
+      <h3>Thanh toán</h3>
+      <p class="subpage-pay-sub">Quét mã QR để thanh toán đúng gói bạn đã chọn.</p>
+      <div class="subpage-pay-layout">
+        <div class="subpage-pay-qr">
+          <img src="../qr.webp" alt="QR thanh toán NTXV" width="260" height="260">
+        </div>
+        <div>
+          <div class="subpage-pay-summary" id="paymentSummary">
+            <strong>Danh mục:</strong> Tích xanh fanpage<br>
+            <strong>Gói chọn:</strong> Tích xanh fanpage new<br>
+            <strong>Giá:</strong> 1.299.000đ
+          </div>
+          <div class="subpage-pay-note">
+            Chuyển khoản xong, chụp màn hình bill<br><strong>và gửi qua Facebook hoặc Zalo 0984315043</strong>
+          </div>
+          <div class="subpage-pay-actions">
+            <a class="primary-btn" href="https://www.facebook.com/nttne08/" target="_blank" rel="noreferrer" style="width:100%;">Gửi bill qua Facebook</a>
+            <button class="ghost-btn" type="button" data-copy-phone="0984315043" style="width:100%;">Copy số điện thoại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VERIFY_DATA = {
+      "Tích xanh fanpage": [
+        { name: "Tích xanh fanpage new", price: "1.299.000đ", desc: "Gia hạn hàng tháng từ 150k đến 190k. Phù hợp cho fanpage mới cần tăng độ uy tín hiển thị." },
+        { name: "Tích xanh fanpage chính chủ", price: "2.500.000đ", desc: "Gia hạn hàng tháng từ 150k đến 180k. Dành cho fanpage chính chủ cần mức tin cậy cao hơn." }
+      ],
+      "Tích xanh chính chủ": [
+        { name: "Lên tích KBH (Không bảo hành)", price: "1.499.000đ", desc: "Lựa chọn tiết kiệm cho người cần lên tích xanh với chi phí gọn hơn." },
+        { name: "Lên tích CBH (Có bảo hành)", price: "2.199.000đ", desc: "Phù hợp cho khách ưu tiên sự an tâm hơn trong quá trình xử lý dịch vụ." }
+      ],
+      "Lên tích xanh ACC NEW": [
+        { name: "Lên tích Profile chậm", price: "525.000đ", desc: "Gói tiết kiệm cho tài khoản mới, phù hợp khi ưu tiên chi phí trước." },
+        { name: "Lên tích Profile nhanh", price: "790.000đ", desc: "Thời gian xử lý nhanh hơn, phù hợp cho người muốn đẩy tiến độ sớm hơn." },
+        { name: "Lên tích Profile có bảo hành", price: "1.200.000đ", desc: "Gói cân bằng giữa tốc độ, độ ổn định và sự yên tâm khi sử dụng." }
+      ],
+      "Mở khóa Facebook 956 (két tím)": [
+        { name: "Chính chủ", price: "550.000đ", desc: "Dành cho tài khoản chính chủ cần xử lý nhanh tình trạng khóa 956." },
+        { name: "Không chính chủ", price: "2.100.000đ", desc: "Áp dụng cho trường hợp khó hơn và yêu cầu xử lý chuyên sâu hơn." }
+      ],
+      "Lấy lại Facebook bị hack": [
+        { name: "Lấy lại", price: "550.000đ", desc: "Phù hợp cho tài khoản cần lấy lại quyền truy cập nhanh." },
+        { name: "Lấy lại + bảo vệ", price: "1.150.000đ", desc: "Vừa lấy lại tài khoản vừa gia cố bảo vệ để hạn chế rủi ro phát sinh." }
+      ],
+      "Bảo vệ tài khoản": [
+        { name: "Thường", price: "599.000đ", desc: "Gói cơ bản giúp tăng độ an toàn cho tài khoản Facebook." },
+        { name: "VIP", price: "2.299.000đ", desc: "Gói dành cho người cần mức bảo vệ sâu hơn và ưu tiên xử lý kỹ hơn." }
+      ],
+      "TUT Facebook": [
+        { name: "TUT RIP + Script", price: "2.208.700đ", desc: "Bộ tài liệu dành cho người cần nội dung chuyên sâu về quy trình RIP và script." },
+        { name: "TUT Tick xanh Profile", price: "2.598.700đ", desc: "Tài liệu tập trung vào quy trình tích xanh profile theo lộ trình rõ ràng." },
+        { name: "TUT Back tài khoản", price: "518.700đ", desc: "Phù hợp cho người cần hướng dẫn xử lý tình huống lấy lại tài khoản." },
+        { name: "TUT Mở khóa 956", price: "519.999đ", desc: "Hướng dẫn chuyên biệt cho trường hợp mở khóa 956." },
+        { name: "TUT Mở khóa 282", price: "845.000đ", desc: "Tài liệu dành cho người cần quy trình mở khóa 282." },
+        { name: "TUT Verify bảo vệ", price: "1.298.700đ", desc: "Tập trung vào verify và bảo vệ tài khoản cho người cần tự triển khai." },
+        { name: "TUT Đổi tên trước 60 ngày", price: "325.000đ", desc: "Hướng dẫn gọn cho nhu cầu đổi tên trước thời hạn." },
+        { name: "TUT Đổi ngày sinh", price: "52.000đ", desc: "Lựa chọn gọn nhẹ cho nhu cầu xử lý ngày sinh." },
+        { name: "TUT Kick thiết bị lạ", price: "52.000đ", desc: "Hướng dẫn xử lý nhanh những phiên đăng nhập bất thường." }
+      ],
+      "Mở khóa đình chỉ Facebook": [
+        { name: "FB die 180 ngày (có mail)", price: "455.000đ", desc: "Phù hợp cho tài khoản còn giữ được email hỗ trợ." },
+        { name: "FB die 180 ngày (không mail)", price: "845.000đ", desc: "Áp dụng cho trường hợp khó hơn khi không còn email hỗ trợ trực tiếp." },
+        { name: "FB 180 ngày (lần 2+)", price: "1.235.000đ", desc: "Dành cho tài khoản bị lặp lại tình trạng đình chỉ." },
+        { name: "Đình chỉ bản quyền", price: "7.150.000đ", desc: "Phù hợp cho trường hợp đình chỉ liên quan bản quyền." },
+        { name: "Đình chỉ CMT", price: "7.270.000đ", desc: "Dành cho trường hợp đình chỉ liên quan thông tin giấy tờ." }
+      ],
+      "Dame / RIP Facebook": [
+        { name: "RIP profile thường", price: "364.000đ", desc: "Dịch vụ dành cho profile thường với mức chi phí gọn." },
+        { name: "RIP profile chuyên nghiệp", price: "507.000đ", desc: "Phù hợp cho profile chuyên nghiệp cần xử lý riêng hơn." },
+        { name: "RIP locked", price: "647.000đ", desc: "Dành cho tài khoản locked với mức độ xử lý kỹ hơn." },
+        { name: "RIP không AVT", price: "1.298.700đ", desc: "Áp dụng cho tài khoản không ảnh đại diện." },
+        { name: "RIP fanpage", price: "1.298.700đ", desc: "Dịch vụ cho fanpage với quy trình xử lý khác biệt." },
+        { name: "Rip 2 part thường", price: "728.000đ", desc: "Phù hợp cho nhu cầu 2 part ở mức cơ bản." },
+        { name: "Rip 2 part chuyên nghiệp", price: "1.014.000đ", desc: "Lựa chọn dành cho profile chuyên nghiệp cần xử lý 2 part." },
+        { name: "Rip 2 part locked", price: "1.274.000đ", desc: "Phù hợp cho tài khoản locked yêu cầu xử lý khó hơn." },
+        { name: "Rip 2 part không AVT", price: "2.587.000đ", desc: "Gói chuyên biệt cho tài khoản không AVT cần xử lý sâu hơn." }
+      ]
+    };
+
+    const verifyCategory = document.getElementById('verifyCategory');
+    const verifyServices = document.getElementById('verifyServices');
+    const summaryCategory = document.getElementById('summaryCategory');
+    const summaryService = document.getElementById('summaryService');
+    const summaryPrice = document.getElementById('summaryPrice');
+    const paymentSummary = document.getElementById('paymentSummary');
+
+    function renderCategories() {
+      verifyCategory.innerHTML = Object.keys(VERIFY_DATA).map(function (name) {
+        return '<option value="' + name + '">' + name + '</option>';
+      }).join('');
+      renderServices();
+    }
+
+    function renderServices() {
+      const category = verifyCategory.value;
+      const items = VERIFY_DATA[category] || [];
+      verifyServices.innerHTML = items.map(function (item, index) {
+        return '<article class="verify-service' + (index === 0 ? ' active' : '') + '" data-name="' + item.name + '" data-price="' + item.price + '">' +
+          '<div class="verify-service-top">' +
+            '<h3 class="verify-service-name">' + item.name + '</h3>' +
+            '<div class="verify-service-price">' + item.price + '</div>' +
+          '</div>' +
+          '<p class="verify-service-desc">' + item.desc + '</p>' +
+          '<button class="primary-btn" type="button">Chọn dịch vụ</button>' +
+        '</article>';
+      }).join('');
+      bindServices();
+      if (items[0]) updateSummary(category, items[0].name, items[0].price);
+    }
+
+    function updateSummary(category, service, price) {
+      summaryCategory.textContent = category;
+      summaryService.textContent = service;
+      summaryPrice.textContent = price;
+      paymentSummary.innerHTML =
+        '<strong>Danh mục:</strong> ' + category + '<br>' +
+        '<strong>Gói chọn:</strong> ' + service + '<br>' +
+        '<strong>Giá:</strong> ' + price;
+    }
+
+    function bindServices() {
+      verifyServices.querySelectorAll('.verify-service').forEach(function (card) {
+        card.addEventListener('click', function () {
+          verifyServices.querySelectorAll('.verify-service').forEach(function (item) {
+            item.classList.remove('active');
+          });
+          card.classList.add('active');
+          updateSummary(verifyCategory.value, card.getAttribute('data-name') || '', card.getAttribute('data-price') || '');
+          document.getElementById('order-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    verifyCategory.addEventListener('change', renderServices);
+    renderCategories();
+
+    document.getElementById('openPaymentBtn').addEventListener('click', function () {
+      document.getElementById('paymentModal').hidden = false;
+    });
+    document.querySelectorAll('[data-close-payment]').forEach(function (node) {
+      node.addEventListener('click', function () {
+        document.getElementById('paymentModal').hidden = true;
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') document.getElementById('paymentModal').hidden = true;
+    });
+    document.querySelectorAll('[data-copy-phone]').forEach(function (node) {
+      node.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('0984315043').catch(function () {});
+        }
+      });
+    });
+  </script>
+</body>
+</html>

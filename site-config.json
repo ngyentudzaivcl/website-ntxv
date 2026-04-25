@@ -1,0 +1,41 @@
+{
+  "theme": {
+    "bodyBackground": "#06050f",
+    "primaryStart": "#6366f1",
+    "primaryEnd": "#a855f7",
+    "accentSoft": "#ec4899",
+    "textStrong": "#ffffff",
+    "textMuted": "rgba(255,255,255,0.65)",
+    "borderColor": "rgba(255,255,255,0.12)",
+    "surfaceStart": "rgba(99,102,241,0.12)",
+    "surfaceEnd": "rgba(168,85,247,0.08)",
+    "heroGlow1": "rgba(99,102,241,0.18)",
+    "heroGlow2": "rgba(168,85,247,0.14)",
+    "heroGlow3": "rgba(236,72,153,0.10)",
+    "themeColor": "#6366f1"
+  },
+  "visibility": {
+    "loading_screen": true,
+    "announcement_popup": true,
+    "music_player": true,
+    "custom_cursor": true,
+    "scroll_progress": true,
+    "back_to_top": true,
+    "settings_panel": true,
+    "mobile_menu": true,
+    "pay_popup": true,
+    "contact_popup": true,
+    "hero_section": true,
+    "hero_marquee": true,
+    "hero_social": true,
+    "about_section": true,
+    "skills_section": true,
+    "projects_section": true,
+    "boost_section": true,
+    "freefire_section": true,
+    "faq_section": true,
+    "contact_section": true
+  },
+  "customHiddenSelectors": [],
+  "customCss": ""
+}

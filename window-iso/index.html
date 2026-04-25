@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV - Windows ISO</title>
+  <meta name="description" content="Kho Windows ISO mien phi cua NTXV.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <style>
+    .iso-banner-wrap {
+      width: min(960px, calc(100vw - 48px));
+      margin: 22px auto 0;
+      padding: 0;
+    }
+
+    .iso-banner {
+      position: relative;
+      overflow: visible;
+      aspect-ratio: 1672 / 941;
+      border-radius: 0;
+      border: 0;
+      background: url("../window iso.webp") center center / contain no-repeat;
+      box-shadow: none;
+    }
+
+    .iso-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .iso-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(27, 22, 57, 0.84), rgba(12, 12, 33, 0.92));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .iso-card h2 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .iso-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .iso-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .iso-item strong {
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 860px) {
+      .iso-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .iso-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .iso-item .ghost-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="subpage-shell">
+    <nav class="subpage-nav">
+      <a class="brand-link gradient-text" href="../">NTXV • Window ISO</a>
+      <div class="nav-actions">
+        <a class="ghost-btn" href="../">Về trang chủ</a>
+      </div>
+    </nav>
+
+    <section class="iso-banner-wrap">
+      <div class="iso-banner" aria-label="Banner Windows ISO"></div>
+    </section>
+
+    <header class="hero"></header>
+
+    <main class="section-wrap">
+      <section class="iso-grid">
+        <article class="iso-card">
+          <h2>Gaming</h2>
+          <div class="iso-list">
+            <div class="iso-item">
+              <strong>W11 24H2 Pro</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=1dNbTk0wzLR5C72YSMZIqd26YqL1VsL8t" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+            <div class="iso-item">
+              <strong>W10 22H2 PRO</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=10-4t0eDCX7t4XmUi5KIJSz-PP_OF9vPu" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+            <div class="iso-item">
+              <strong>W11 23H2 PRO</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=18taKGVcVyPrky8YH8aFUtnOSJ_xhHOor" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="iso-card">
+          <h2>Gốc</h2>
+          <div class="iso-list">
+            <div class="iso-item">
+              <strong>W11 25H2 Lite</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=1zJohA8v5Q2Zo-FV64gwNmrF1BTUY_Nn6" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+            <div class="iso-item">
+              <strong>W10 LTSC 2019</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=1bLY5mNEp4INGhunRsS_dBRVe20e1C2cu" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+            <div class="iso-item">
+              <strong>Win11 LTSC 2024</strong>
+              <a class="ghost-btn" href="https://drive.google.com/uc?export=download&id=1zZIWnw2_6xcsinnf1Xp-AbOJtdA3aIXG" target="_blank" rel="noreferrer">Tải xuống</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV - Tai khoan Premium</title>
+  <meta name="description" content="Trang tai khoan premium voi giao dien hien dai, ro goi va de chon cua NTXV.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <style>
+    .account-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+      gap: 28px;
+    }
+    .account-banner-wrap {
+      width: min(960px, calc(100vw - 48px));
+      margin: 22px auto 28px;
+      padding: 0;
+    }
+    .account-banner {
+      position: relative;
+      overflow: visible;
+      aspect-ratio: 1672 / 941;
+      border-radius: 0;
+      border: 0;
+      background: url("../tai khoan.webp") center center/contain no-repeat;
+      box-shadow: none;
+    }
+    .account-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .account-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 100%;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      padding: 18px;
+      box-shadow: 0 20px 48px rgba(5, 8, 24, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .account-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(168, 85, 247, 0.45);
+      box-shadow: 0 22px 54px rgba(86, 39, 168, 0.28);
+      background: rgba(255,255,255,0.05);
+    }
+    .account-card.active {
+      border-color: rgba(168, 85, 247, 0.65);
+      background: linear-gradient(180deg, rgba(114, 71, 235, 0.14), rgba(255,255,255,0.05));
+      box-shadow: 0 24px 60px rgba(128, 74, 230, 0.24);
+    }
+    .account-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1 1 auto;
+    }
+    .account-meta {
+      min-width: 170px;
+      margin-left: auto;
+      text-align: right;
+    }
+    .account-package {
+      margin: 0 0 6px;
+      color: #f3edff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .account-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      object-fit: contain;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+    .account-name {
+      margin: 0 0 6px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.18rem;
+      line-height: 1.15;
+    }
+    .account-desc {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+    .account-price {
+      margin: 0;
+      color: #dfb7ff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .select-field {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .select-field option {
+      background: #17132f;
+      color: #f3edff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .helper-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .fade-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 980px) {
+      .account-layout { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 640px) {
+      .account-grid { grid-template-columns: 1fr; }
+      .account-card { padding: 16px; border-radius: 20px; flex-direction: column; align-items: stretch; gap: 14px; }
+      .account-top { flex-direction: column; gap: 12px; }
+      .account-meta { min-width: 0; margin-left: 0; text-align: left; }
+      .account-name { font-size: 1.08rem; }
+      .account-package { font-size: 0.9rem; }
+      .account-price { font-size: 1.2rem; }
+      .helper-box { margin-top: 14px; padding: 16px; border-radius: 18px; }
+      .select-field { min-height: 50px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="subpage-shell">
+    <nav class="subpage-nav">
+      <a class="brand-link gradient-text" href="../">NTXV - Tai khoan Premium</a>
+      <div class="nav-actions">
+        <a class="ghost-btn" href="../">Về trang chủ</a>
+      </div>
+    </nav>
+
+    <section class="account-banner-wrap">
+      <div class="account-banner" aria-label="Banner tài khoản premium"></div>
+    </section>
+
+    <main class="section-wrap">
+      <div class="account-layout">
+        <section class="surface-card fade-item">
+          <h2 class="section-heading" style="margin-top:0;">Chọn dịch vụ và gói phù hợp</h2>
+          <p class="helper-text" style="margin-top:0;">Danh sách được chia theo từng nền tảng phổ biến để bạn dễ lọc, dễ xem giá và chốt đúng gói mình cần.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="accountCategorySelect">Danh mục tài khoản</label>
+            <select class="select-field" id="accountCategorySelect"></select>
+          </div>
+
+          <div class="account-grid" id="accountGrid"></div>
+        </section>
+
+        <aside class="order-card fade-item" id="accountOrderPanel">
+          <h2 class="section-heading" style="margin-top:0;">Tóm tắt đơn hàng</h2>
+
+          <div class="summary-line">
+            <span>Danh mục</span>
+            <strong id="summaryCategory">-</strong>
+          </div>
+          <div class="summary-line">
+            <span>Gói chọn</span>
+            <strong id="summaryPackage">-</strong>
+          </div>
+
+          <div class="total-box">
+            <span class="total-label">Đơn giá</span>
+            <div class="total-value gradient-text" id="summaryPrice">0đ</div>
+          </div>
+
+          <button class="primary-btn" id="openPaymentBtn" type="button" style="width:100%;">Thanh toán + mã QR</button>
+
+          <div class="helper-box">
+            Chọn một gói ở bên trái, hệ thống sẽ tự highlight và cập nhật tóm tắt đơn hàng ngay để bạn thanh toán nhanh hơn.
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="subpage-pay-modal" id="paymentModal" hidden>
+    <div class="subpage-pay-backdrop" data-close-payment></div>
+    <div class="subpage-pay-box">
+      <button class="subpage-pay-close" type="button" data-close-payment>✕</button>
+      <h3>Thanh toán</h3>
+      <p class="subpage-pay-sub">Quét mã QR để thanh toán đúng gói bạn đã chọn.</p>
+      <div class="subpage-pay-layout">
+        <div class="subpage-pay-qr">
+          <img src="../qr.webp" alt="QR thanh toán NTXV" width="260" height="260" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="subpage-pay-summary" id="paymentSummary"></div>
+          <div class="subpage-pay-note">
+            Chuyển khoản xong, chụp màn hình bill<br><strong>và gửi qua Facebook hoặc Zalo 0984315043</strong>
+          </div>
+          <div class="subpage-pay-actions">
+            <a class="primary-btn" href="https://www.facebook.com/nttne08/" target="_blank" rel="noreferrer" style="width:100%;">Gửi bill qua Facebook</a>
+            <button class="ghost-btn" type="button" id="copyPhoneBtn" style="width:100%;">Copy số điện thoại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ACCOUNT_DATA = {
+        "YouTube Premium": {
+          icon: "https://icons.duckduckgo.com/ip3/youtube.com.ico",
+          desc: "Nâng Cấp Tài Khoản YouTube Premium Chính Chủ Đăng Ký Gmail Của Bạn + Tặng Kèm Canva Pro 1 Năm",
+          packages: [
+            ["1 Tháng Chính Chủ", "51,030đ"],
+            ["3 Tháng Chính Chủ", "134,190đ"],
+            ["6 Tháng Chính Chủ", "255,150đ"],
+            ["12 Tháng Chính Chủ", "434,700đ"]
+          ]
+        },
+        "CapCut Pro": {
+          icon: "https://icons.duckduckgo.com/ip3/capcut.com.ico",
+          desc: "Tài Khoản CapCut Pro Chính Chủ Dùng Riêng Biệt (Đăng Nhập Được 3-4 Máy) - Loại Tài Khoản Cá Nhân 6 Tháng Có Kèm 1000-1600 Credit AI",
+          packages: [
+            ["1 Tháng Chính Chủ", "51,030đ"],
+            ["3 Tháng Chính Chủ", "166,320đ"],
+            ["6 Tháng Chính Chủ (Tự Động Gia Hạn Hàng Tuần)", "415,800đ"],
+            ["6 Tháng Chính Chủ (Đủ Hạn 3 Máy Đăng Nhập)", "604,800đ"],
+            ["12 Tháng Chính Chủ", "793,800đ"]
+          ]
+        },
+        "Canva Pro": {
+          icon: "https://icons.duckduckgo.com/ip3/canva.com.ico",
+          desc: "Nâng Cấp Tài Khoản Canva Pro Education Chính Chủ Đăng Ký Bằng Mail Của Bạn - Canva Pro Full Có Quyền Up Bộ Thương Hiệu (Font Chữ, Logo...)",
+          packages: [
+            ["12 Tháng Chính Chủ (Education)", "32,130đ"],
+            ["24 Tháng Chính Chủ (Education)", "60,480đ"],
+            ["36 Tháng Chính Chủ (Education)", "83,160đ"],
+            ["12 Tháng Chính Chủ (Full Tính Năng)", "160,650đ"],
+            ["24 Tháng Chính Chủ (Full Tính Năng)", "330,750đ"],
+            ["36 Tháng Chính Chủ (Full Tính Năng)", "481,950đ"]
+          ]
+        },
+        "Google VEO3 AI": {
+          icon: "https://icons.duckduckgo.com/ip3/labs.google.ico",
+          desc: "Tài Khoản Google PRO AI 2 TB (Veo3) Chính Chủ Có Sẵn 1000 - 45000 Credit Flow",
+          packages: [
+            ["1 Tháng Chính Chủ (VEO3 Pro Không Giới Hạn + 25000 Credit Flow Labs)", "179,550đ"],
+            ["1 Tháng Chính Chủ (VEO3 Ultra Không Giới Hạn + 25000 Credit Flow Labs)", "236,250đ"],
+            ["6 Tháng Chính Chủ (VEO3 Pro 1000 Flow Labs Credit Mỗi Tháng + Tặng Kèm Gemini Pro + 5TB + Google Antigravity)", "198,450đ"],
+            ["12 Tháng Chính Chủ (VEO3 Pro 1000 Flow Labs Credit Mỗi Tháng + Tặng Kèm Gemini Pro + 5TB + Google Antigravity)", "330,750đ"],
+            ["1 Tháng Chính Chủ (VEO3 Ultra Không Giới Hạn + 5000 Credit Flow Labs)", "737,100đ"]
+          ]
+        },
+        "Google Gemini Pro": {
+          icon: "https://icons.duckduckgo.com/ip3/gemini.google.com.ico",
+          desc: "Tài Khoản Gemini Pro AI + Google One Drive 2 TB + Google Antigravity Chính Chủ",
+          packages: [
+            ["6 Tháng Chính Chủ", "198,450đ"],
+            ["12 Tháng Chính Chủ (Google One Drive 5 TB + Google Antigravity)", "311,850đ"],
+            ["12 Tháng Chính Chủ (Chú Nhóm + 5 Slot Gemini Pro AI + 5 TB + Google Antigravity = 6 Slot)", "718,200đ"]
+          ]
+        },
+        "ChatGPT PLUS": {
+          icon: "https://icons.duckduckgo.com/ip3/chatgpt.com.ico",
+          desc: "Tài Khoản Chat GPT PLUS Dùng Chung + Riêng Tư + Chính Chủ",
+          packages: [
+            ["1 Tháng Chính Chủ (Dùng Riêng - Đăng Nhập 4-5 Máy)", "207,900đ"],
+            ["1 Tháng Chính Chủ (Nâng Cấp Chính Chủ - Có Thể Gia Hạn - Đăng Nhập 4-5 Máy)", "226,800đ"],
+            ["3 Tháng Chính Chủ (Dùng Riêng - Đăng Nhập 4-5 Máy)", "604,800đ"],
+            ["3 Tháng Chính Chủ (Nâng Cấp Chính Chủ - Có Thể Gia Hạn - Đăng Nhập 4-5 Máy)", "699,300đ"],
+            ["6 Tháng Chính Chủ (Dùng Riêng - Đăng Nhập 4-5 Máy)", "1,077,300đ"],
+            ["6 Tháng Chính Chủ (Nâng Cấp Chính Chủ - Có Thể Gia Hạn - Đăng Nhập 4-5 Máy)", "1,171,800đ"],
+            ["12 Tháng Chính Chủ (ChatGPT Go Dùng Riêng - Đăng Nhập 4-5 Máy)", "472,500đ"],
+            ["12 Tháng Chính Chủ (Nâng Cấp ChatGPT Go Chính Chủ - Đăng Nhập 4-5 Máy)", "567,000đ"],
+            ["12 Tháng Chính Chủ (Nâng Cấp Chính Chủ - Có Thể Gia Hạn - Đăng Nhập 4-5 Máy)", "1,984,500đ"]
+          ]
+        },
+        "Netflix Ultra 4K": {
+          icon: "https://icons.duckduckgo.com/ip3/netflix.com.ico",
+          desc: "Tài Khoản Netflix Ultra 4K Chính Chủ Profile Riêng + Pin Riêng",
+          packages: [
+            ["1 Tháng Chính Chủ", "173,880đ"],
+            ["3 Tháng Chính Chủ", "463,050đ"],
+            ["6 Tháng Chính Chủ", "916,650đ"]
+          ]
+        },
+        "Microsoft Office 365": {
+          icon: "https://icons.duckduckgo.com/ip3/microsoft.com.ico",
+          desc: "Nâng Cấp Chính Chủ Microsoft Office 365 Copilot (Bộ Cung Cụ Excel, Work, Powerpoint..) + Copilot + One Driver 1 Tb",
+          packages: [
+            ["6 Tháng Chính Chủ (Office 365 1 Năm + OneDrive 1 TB)", "198,450đ"],
+            ["12 Tháng Chính Chủ (Office 365 2 Năm + OneDrive 1 TB)", "330,750đ"],
+            ["24 Tháng Chính Chủ (Office 365 2 Năm + OneDrive 1 TB)", "604,800đ"]
+          ]
+        },
+        "Cursor Pro AI": {
+          icon: "https://icons.duckduckgo.com/ip3/cursor.com.ico",
+          desc: "Tài Khoản Cursor Pro AI + Cursor Pro Plus Chính Chủ",
+          packages: [
+            ["1 Tháng Chính Chủ (Dùng Riêng)", "699,300đ"]
+          ]
+        },
+        "Super Grok AI": {
+          icon: "https://icons.duckduckgo.com/ip3/grok.com.ico",
+          desc: "Tài Khoản Super Grok AI Chính Chủ Có Sẵn Dùng Riêng Tư",
+          packages: [
+            ["1 Tháng Chính Chủ (Có Sẵn Dùng Riêng Tư Hạn Chỉ 7 Ngày)", "86,940đ"],
+            ["1 Tháng Chính Chủ (Có Sẵn Dùng Riêng Tư Hạn Đầy Đủ 1 Tháng)", "217,350đ"],
+            ["1 Tháng Chính Chủ (Nâng Cấp Chính Chủ Hạn Đầy Đủ 1 Tháng)", "207,900đ"],
+            ["2 Tháng Chính Chủ (Có Sẵn Dùng Riêng Tư Hạn Đầy Đủ 2 Tháng)", "359,100đ"],
+            ["12 Tháng Chính Chủ (Có Sẵn Dùng Riêng Tư Hạn Đầy Đủ 12 Tháng - Bảo Hành 1 Tháng)", "1,020,600đ"],
+            ["12 Tháng Chính Chủ (Nâng Cấp Chính Chủ Hạn Đầy Đủ 12 Tháng - Bảo Hành 1 Tháng)", "1,209,600đ"],
+            ["12 Tháng Chính Chủ (Grok Heavy AI Có Sẵn Dùng Riêng Tư Hạn Đầy Đủ 12 Tháng - Bảo Hành 1 Tháng)", "699,300đ"]
+          ]
+        },
+        "Google Antigravity": {
+          icon: "https://icons.duckduckgo.com/ip3/one.google.com.ico",
+          desc: "Tài Khoản Google Antigravity Pro + Ultra Chính Chủ",
+          packages: [
+            ["6 Tháng Chính Chủ (Nâng Cấp Chính Chủ + Tặng Kèm Gemini Pro + 5TB Driver)", "198,450đ"],
+            ["12 Tháng Chính Chủ (Nâng Cấp Chính Chủ + Tặng Kèm Gemini Pro + 5TB Driver)", "311,850đ"],
+            ["12 Tháng Chính Chủ (Chủ Nhóm + 5 Slot Google Antigravity + Gemini Pro AI + 2 TB = 6 Slot)", "680,400đ"],
+            ["1 Tháng Chính Chủ (Nâng Cấp Chính Chủ Google Antigravity Ultra Không Bị Giới Hạn, Reset Quota Sau 5H Bảo Hành Full Time)", "831,600đ"]
+          ]
+        },
+        "Adobe Full Apps": {
+          icon: "https://icons.duckduckgo.com/ip3/account.adobe.com.ico",
+          desc: "Tài Khoản Adobe Full 20+ Apps + 100GB Cloud Lưu Trữ Chính Chủ",
+          packages: [
+            ["4 Tháng Chính Chủ (Dùng 2 Thiết Bị Full 20+ Apps + 100GB Cloud Lưu Trữ)", "292,950đ"]
+          ]
+        }
+      };
+
+      const categorySelect = document.getElementById('accountCategorySelect');
+      const accountGrid = document.getElementById('accountGrid');
+      const summaryCategory = document.getElementById('summaryCategory');
+      const summaryPackage = document.getElementById('summaryPackage');
+      const summaryPrice = document.getElementById('summaryPrice');
+      const paymentSummary = document.getElementById('paymentSummary');
+      const openPaymentBtn = document.getElementById('openPaymentBtn');
+      const paymentModal = document.getElementById('paymentModal');
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+
+      let activeCategory = '';
+      let activePackage = '';
+      let activePrice = '';
+
+      function updateSummary() {
+        summaryCategory.textContent = activeCategory || '-';
+        summaryPackage.textContent = activePackage || '-';
+        summaryPrice.textContent = activePrice || '0đ';
+        paymentSummary.innerHTML =
+          '<div class="summary-line"><span>Danh mục</span><strong>' + (activeCategory || '-') + '</strong></div>' +
+          '<div class="summary-line"><span>Gói chọn</span><strong>' + (activePackage || '-') + '</strong></div>' +
+          '<div class="summary-line" style="margin-bottom:0;"><span>Đơn giá</span><strong>' + (activePrice || '0đ') + '</strong></div>';
+      }
+
+      function renderCategories() {
+        categorySelect.innerHTML = Object.keys(ACCOUNT_DATA).map(function (name) {
+          return '<option value="' + name + '">' + name + '</option>';
+        }).join('');
+        activeCategory = categorySelect.value;
+      }
+
+      function renderPackages() {
+        const item = ACCOUNT_DATA[activeCategory];
+        if (!item) return;
+        activePackage = '';
+        activePrice = '';
+        accountGrid.innerHTML = item.packages.map(function (pkg, index) {
+          return '<article class="account-card fade-item" data-package="' + pkg[0] + '" data-price="' + pkg[1] + '">' +
+            '<div class="account-top">' +
+              '<img class="account-icon" src="' + item.icon + '" alt="' + activeCategory + '" loading="lazy" decoding="async">' +
+              '<div><h3 class="account-name">' + activeCategory + '</h3><p class="account-desc">' + item.desc + '</p></div>' +
+            '</div>' +
+            '<div class="account-meta"><div class="account-package">' + pkg[0] + '</div><div class="account-price">' + pkg[1] + '</div></div>' +
+          '</article>';
+        }).join('');
+
+        accountGrid.querySelectorAll('.account-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            accountGrid.querySelectorAll('.account-card').forEach(function (node) { node.classList.remove('active'); });
+            card.classList.add('active');
+            activePackage = card.getAttribute('data-package') || '';
+            activePrice = card.getAttribute('data-price') || '';
+            updateSummary();
+            if (window.innerWidth < 981) {
+              document.getElementById('accountOrderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        observeFade();
+        updateSummary();
+      }
+
+      function observeFade() {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('in-view');
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fade-item').forEach(function (node) { observer.observe(node); });
+      }
+
+      categorySelect.addEventListener('change', function () {
+        activeCategory = categorySelect.value;
+        renderPackages();
+      });
+
+      openPaymentBtn.addEventListener('click', function () {
+        paymentModal.hidden = false;
+      });
+
+      paymentModal.querySelectorAll('[data-close-payment]').forEach(function (node) {
+        node.addEventListener('click', function () {
+          paymentModal.hidden = true;
+        });
+      });
+
+      copyPhoneBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('0984315043').catch(function () {});
+        }
+      });
+
+      renderCategories();
+      renderPackages();
+      observeFade();
+    }());
+  </script>
+</body>
+</html>

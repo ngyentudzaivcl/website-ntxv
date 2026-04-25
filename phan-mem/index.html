@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__NTXV_VERSION_ENDPOINT__='../version.json';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTXV • Phần mềm miễn phí</title>
+  <meta name="description" content="Kho phần mềm, khóa học, tài nguyên, Windows ISO và font chữ miễn phí của NTXV.">
+  <link rel="icon" type="image/png" href="../avt.avif">
+  <link rel="apple-touch-icon" href="../avt.avif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../subpages.css">
+  <script src="../auto-update.js"></script>
+  <script defer src="../ui-guard.js?v=20260408-1"></script>
+  <style>
+    .section-wrap{max-width:1380px}
+    .hub-grid,.software-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+    .hub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .pm-banner-wrap{width:min(960px,calc(100vw - 48px));margin:22px auto 0;padding:0}
+    .pm-banner{position:relative;overflow:visible;aspect-ratio:1672 / 941;border-radius:0;border:0;background:url("../phan mem mien phi.webp") center center/contain no-repeat;box-shadow:none}
+    .hub-card,.software-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(27,22,57,.84),rgba(12,12,33,.92));box-shadow:var(--shadow-lg)}
+    .hub-card::before,.software-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 58%)}
+    .hub-card h3,.software-card h3{margin:0;font-family:"Space Grotesk",sans-serif;font-size:1.18rem}
+    .hub-card p,.software-card p{margin:0;color:var(--text-muted);line-height:1.72}
+    .software-grid{grid-template-columns:1fr}
+    .software-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.85fr) 170px;align-items:center;gap:18px}
+    .software-main,.software-side{display:grid;gap:12px}
+    .software-head{display:flex;align-items:center;gap:14px}
+    .software-icon{width:44px;height:44px;border-radius:14px;padding:0;object-fit:cover;object-position:center;background:transparent;border:none;flex-shrink:0;display:block}
+    .software-side{align-content:center}
+    .version-select{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--text-main);font-family:"Plus Jakarta Sans",sans-serif;font-size:.98rem;font-weight:600;outline:none}
+    .version-select option{background:#17132f;color:#f3edff}.section-block{margin-top:46px}.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}.block-head p{margin:0;color:var(--text-muted)}
+    .search-stack{display:flex;justify-content:flex-end;min-width:min(100%,420px)}
+    .search-shell{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:58px;height:58px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:var(--shadow-lg);overflow:hidden;transition:width .28s ease,padding .28s ease,border-color .28s ease,background .28s ease}
+    .search-shell.expanded{width:min(100%,420px);padding:0 8px 0 14px;border-color:rgba(129,108,255,.3);background:linear-gradient(180deg,rgba(43,33,94,.92),rgba(18,16,42,.96))}
+    .search-trigger{width:58px;height:58px;border:none;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;color:#fff;flex:0 0 58px;box-shadow:none}
+    .search-trigger svg{width:20px;height:20px}
+    .software-search{width:0;min-width:0;height:58px;padding:0;border:none;background:transparent;color:var(--text-main);font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;outline:none;opacity:0;pointer-events:none;transition:width .24s ease,opacity .18s ease,padding .24s ease}
+    .search-shell.expanded .software-search{width:100%;padding:0 10px 0 2px;opacity:1;pointer-events:auto}
+    .software-search::placeholder{color:rgba(255,255,255,.5)}
+    .search-empty{display:none;margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(27,22,57,.84),rgba(12,12,33,.92));color:var(--text-muted)}
+    .search-empty.show{display:block}
+    @media (max-width:1280px){.section-wrap{max-width:1180px}.hub-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+    @media (max-width:900px){.software-card{grid-template-columns:1fr}}
+    @media (max-width:640px){.block-head{align-items:flex-start;flex-direction:column}.search-stack{width:100%;justify-content:flex-start}.search-shell.expanded{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="subpage-shell">
+      <nav class="subpage-nav">
+        <a class="brand-link gradient-text" href="../">NTXV • Phần mềm miễn phí</a>
+        <div class="nav-actions"><a class="ghost-btn" href="../">Về trang chủ</a></div>
+      </nav>
+      <section class="pm-banner-wrap">
+        <div class="pm-banner" aria-label="Banner phần mềm miễn phí"></div>
+      </section>
+      <header class="hero">
+        <div class="hero-actions"><a class="primary-btn" href="#softwareSection">Xem phần mềm</a></div>
+      </header>
+    <main class="section-wrap">
+      <section class="hub-grid">
+        <article class="hub-card"><h3>Khóa Học</h3><p>Tổng hợp các khóa học edit, YouTube, CapCut, Canva, Photoshop và After Effects.</p><a class="primary-btn" href="/khoa-hoc/" target="_blank" rel="noopener">Mở web khóa học</a></article>
+        <article class="hub-card"><h3>Tài Nguyên</h3><p>Kho hiệu ứng, background, sound, PNG, animation và các gói tài nguyên dựng sẵn.</p><a class="primary-btn" href="/tai-nguyen/" target="_blank" rel="noopener">Mở web tài nguyên</a></article>
+        <article class="hub-card"><h3>Window ISO</h3><p>Chia rõ 2 nhóm Gaming và Gốc để bạn chọn đúng bản Windows phù hợp nhu cầu.</p><a class="primary-btn" href="/window-iso/" target="_blank" rel="noopener">Mở web Windows</a></article>
+        <article class="hub-card"><h3>Font Chữ Design</h3><p>Tổng hợp nhiều bộ font đẹp cho thiết kế, giao diện, social post và typography.</p><a class="primary-btn" href="/font-chu/" target="_blank" rel="noopener">Mở web font chữ</a></article>
+        <article class="hub-card"><h3>Repair Window</h3><p>Tổng hợp các tool sửa lỗi Windows nhanh như dọn rác, fix camera, clipboard, defender và update.</p><a class="primary-btn" href="/repair/" target="_blank" rel="noopener">Mở repair window</a></article>
+      </section>
+      <section class="section-block" id="softwareSection">
+        <div class="block-head">
+          <div><h2 class="section-heading" style="margin:0;">Phần Mềm Miễn Phí</h2><p>Tìm nhanh theo tên phần mềm hoặc tool để tải đúng món bạn cần.</p></div>
+          <div class="search-stack">
+            <div class="search-shell" id="searchShell">
+              <input class="software-search" id="softwareSearch" type="search" placeholder="Tìm kiếm phần mềm" aria-label="Tìm kiếm phần mềm">
+              <button class="search-trigger" id="searchToggle" type="button" aria-label="Mở tìm kiếm">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M16 16L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="software-grid" id="softwareGrid"></div>
+        <div class="search-empty" id="searchEmpty">Không tìm thấy phần mềm phù hợp. Hãy thử từ khóa ngắn hơn hoặc tên khác.</div>
+      </section>
+      <section class="section-block">
+        <div class="block-head"><div><h2 class="section-heading" style="margin:0;">Tool Trick</h2><p>Các công cụ tiện ích và mẹo cài đặt đi kèm, tách riêng để dễ tải.</p></div></div>
+        <div class="software-grid" id="toolGrid"></div>
+      </section>
+    </main>
+  </div>
+  <script src="./software-data.js"></script>
+  <script>
+    (function(){
+      const softwareGrid=document.getElementById('softwareGrid');
+      const toolGrid=document.getElementById('toolGrid');
+      const searchInput=document.getElementById('softwareSearch');
+      const searchEmpty=document.getElementById('searchEmpty');
+      const searchShell=document.getElementById('searchShell');
+      const searchToggle=document.getElementById('searchToggle');
+      let allItems=[];
+      let toolNames=new Set();
+      const descriptionOverrides={
+        'Acrobat Pro DC':'Đọc, sửa, chuyển đổi và ký file PDF.',
+        'Adobe After Effects':'Làm hiệu ứng video, motion graphics, VFX.',
+        'Adobe Audition':'Thu âm, lọc noise, chỉnh sửa audio.',
+        'Adobe Dimension':'Làm mockup 3D cho sản phẩm, bao bì.',
+        'Adobe Illustrator':'Thiết kế vector, logo, icon, banner.',
+        'Adobe InDesign':'Dàn trang sách, brochure, catalogue, PDF.',
+        'Adobe Lightroom Classic':'Chỉnh màu ảnh hàng loạt, quản lý preset.',
+        'Adobe Media Encoder':'Render video hàng loạt, xuất nhiều định dạng.',
+        'Adobe Photoshop':'Chỉnh sửa ảnh, ghép ảnh, thiết kế đồ họa.',
+        'Adobe Premiere Pro':'Dựng phim, cắt ghép video, chỉnh màu.',
+        'Adobe XD':'Thiết kế UI UX, app, web và prototype.',
+        'Advanced System Repair Pro':'Sửa lỗi Windows, dọn rác, tối ưu hệ thống.',
+        'ApowerMirror Crack':'Chiếu màn hình điện thoại lên PC dễ dàng.',
+        'Auto Add FB Pass 1':'Tool auto add Facebook cho tác vụ lặp lại.',
+        'AutoCAD':'Vẽ kỹ thuật 2D, thiết kế 3D CAD.',
+        'Autodesk Maya':'Model 3D, rig, animation và VFX.',
+        'Avast Premium Security':'Diệt virus, chặn web độc, bảo vệ máy tính.',
+        'Avast Ransomware Decryption Tools':'Công cụ giải mã file bị ransomware hỗ trợ.',
+        'CapCut PC':'Edit video nhanh cho TikTok, Reels, Shorts.',
+        'Character Animator':'Làm nhân vật nói chuyện bằng webcam, mic.',
+        'Clip Studio Paint EX':'Vẽ truyện tranh, manga, digital painting.',
+        'DesktopSnowOK':'Hiệu ứng tuyết rơi trang trí màn hình desktop.',
+        'FIX C++ Loi DLL':'Sửa lỗi thiếu DLL, thiếu Visual C++ Runtime.',
+        'FIX C++ Lỗi DLL':'Sửa lỗi thiếu DLL, thiếu Visual C++ Runtime.',
+        'Fotor for Windows':'Chỉnh ảnh nhanh, đẹp, dễ dùng cho người mới.',
+        'GIMP':'Chỉnh sửa ảnh miễn phí, thay thế Photoshop.',
+        'Inkscape':'Thiết kế vector miễn phí, thay thế Illustrator.',
+        'Krita':'Vẽ minh họa, concept art, digital painting.',
+        'Letasoft Sound Booster':'Tăng âm lượng loa, tai nghe vượt mức mặc định.',
+        'Malwarebytes Premium':'Quét malware, adware, trojan, spyware mạnh.',
+        'MiniTool Partition Wizard Crack':'Quản lý phân vùng ổ cứng, chia ổ, format.',
+        'SketchUp':'Thiết kế nhà, nội thất, mô hình 3D.',
+        'Spotify No Ads Crack':'Nghe Spotify không quảng cáo trên máy tính.',
+        'Tor Browser':'Duyệt web ẩn danh, tăng riêng tư và bảo mật.',
+        'VovSoft Sticky Notes':'Ghi chú nhanh trực tiếp trên màn hình desktop.',
+        'WinToHDD 5.8 Crack':'Cài Windows từ ổ cứng không cần USB boot.',
+        'skibidi':'Phần mềm mới vừa được thêm bằng app quản lý.'
+      };
+
+      function normalize(str){
+        return (str || "").toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g,'')
+          .replace(/đ/g,'d');
+      }
+
+      function tokenize(str){
+        return normalize(str).split(/[^a-z0-9]+/).filter(Boolean);
+      }
+
+      function getItems(payload){
+        if(Array.isArray(payload?.items)) return payload.items;
+        if(Array.isArray(payload?.items?.value)) return payload.items.value;
+        return [];
+      }
+
+      function getToolNames(payload){
+        if(Array.isArray(payload?.toolNames)) return payload.toolNames;
+        if(Array.isArray(payload?.toolNames?.value)) return payload.toolNames.value;
+        return [];
+      }
+
+      function cleanBrokenText(value, fallback=''){
+        const text=String(value || '').trim();
+        if(!text) return fallback;
+        const markers=/[ÃÂÄá»áºâ�]|(\?{2,})/;
+        const decodeMojibake=(input)=>{
+          try{
+            const bytes=Uint8Array.from(Array.from(input, ch=>ch.charCodeAt(0)&255));
+            const decoded=new TextDecoder('utf-8').decode(bytes).replace(/\u0000/g,'').trim();
+            return decoded && !decoded.includes('�') ? decoded : input;
+          }catch{
+            return input;
+          }
+        };
+        const replacements={
+          'FIX C++ Lá»—i DLL':'FIX C++ Loi DLL',
+          'TÃ¡ÂºÂ£i xuÃ¡Â»â€˜ng':'Tai xuong',
+          'Táº£i xuá»‘ng':'Tai xuong',
+          'Má»Ÿ thÆ° má»¥c':'Mo thu muc',
+          'Chi?u m?n h?nh ?i?n tho?i l?n PC d? d?ng.':'Chieu man hinh dien thoai len PC de dang.',
+          'Tool auto add Facebook cho t?c v? l?p l?i.':'Tool auto add Facebook cho tac vu lap lai.',
+          'V? k? thu?t 2D, thi?t k? 3D CAD.':'Ve ky thuat 2D, thiet ke 3D CAD.',
+          'Tải xuống':'Tai xuong',
+          'Mở thư mục':'Mo thu muc'
+        };
+        if(replacements[text]) return replacements[text];
+        if(markers.test(text)){
+          const decoded=decodeMojibake(text);
+          if(decoded !== text && !markers.test(decoded)) return decoded;
+        }
+        if(/[�]|(\?{2,})/.test(text)) return fallback || text.replace(/[�]/g,'').trim();
+        return text;
+      }
+
+      function sanitizeVersions(versions){
+        if(Array.isArray(versions)) return versions;
+        if(versions && typeof versions === 'object') return [versions];
+        return [];
+      }
+
+      function sanitizeItems(items){
+        return items.map(item=>{
+          const safeName=cleanBrokenText(item.name, 'Phan mem moi');
+          const safeDesc=descriptionOverrides[safeName] || cleanBrokenText(item.desc, 'Dang cap nhat mo ta phan mem.');
+          const safeVersions=sanitizeVersions(item.versions).map(version=>({
+            label: cleanBrokenText(version.label, 'Tải xuống'),
+            href: version.href || '#',
+            current: version.current === true
+          }));
+          if(safeVersions.length && !safeVersions.some(version=>version.current)){
+            safeVersions[0].current=true;
+          }
+          return {
+            ...item,
+            name: safeName,
+            desc: safeDesc,
+            versions: safeVersions
+          };
+        });
+      }
+
+      function renderCard(item){
+        const versions=sanitizeVersions(item.versions);
+        const sortedVersions=versions.slice().sort((a,b)=>(b.current===true)-(a.current===true));
+        const firstVersion=sortedVersions[0] || { label:'Tai xuong', href:'#' };
+        const safeName=item.name;
+        const safeDesc=item.desc;
+        const options=sortedVersions.map((v,i)=>`<option value="${v.href}"${i===0?' selected':''}>${cleanBrokenText(v.label, 'Tai xuong')}</option>`).join('');
+        return `<article class="software-card"><div class="software-main"><div class="software-head"><img class="software-icon" src="${item.icon}" alt="${safeName}" loading="lazy" decoding="async"><h3>${safeName}</h3></div><p>${safeDesc}</p></div><div class="software-side"><select class="version-select">${options}</select></div><a class="primary-btn download-btn" href="${firstVersion.href}" target="_blank" rel="noreferrer">Tải xuống</a></article>`;
+      }
+
+      function scoreItem(item, q){
+        if(!q) return 1;
+        const nameNorm=normalize(item.name);
+        const descNorm=normalize(item.desc);
+        const versionNorm=normalize((item.versions || []).map(v=>v.label).join(' '));
+        const nameTokens=tokenize(item.name);
+        const descTokens=tokenize(item.desc);
+        let score=0;
+        if(nameNorm === q) score += 1000;
+        if(nameTokens.some(token => token === q)) score += 900;
+        if(nameTokens.some(token => token.startsWith(q))) score += 700;
+        if(nameNorm.startsWith(q)) score += 650;
+        if(nameNorm.includes(` ${q}`)) score += 520;
+        if(descTokens.some(token => token === q)) score += 120;
+        if(descTokens.some(token => token.startsWith(q))) score += 70;
+        if(versionNorm.includes(q)) score += 20;
+        if(q.length >= 2 && nameNorm.includes(q)) score += 160;
+        if(q.length >= 2 && descNorm.includes(q)) score += 30;
+        return score;
+      }
+
+      function bindSelects(){
+        document.querySelectorAll('.software-card').forEach(card=>{
+          const select=card.querySelector('.version-select');
+          const btn=card.querySelector('.download-btn');
+          if(select&&btn){
+            select.addEventListener('change',()=>btn.href=select.value);
+          }
+        });
+      }
+
+      function renderLists(keyword=''){
+        const q=normalize(keyword.trim());
+        const filtered=q
+          ? allItems.map(item => ({ item, score: scoreItem(item, q) }))
+              .filter(entry => entry.score > 0)
+              .sort((a,b) => b.score - a.score || a.item.name.localeCompare(b.item.name))
+              .map(entry => entry.item)
+          : allItems.slice();
+        const softwareItems=filtered.filter(item=>!toolNames.has(item.name));
+        const toolItems=filtered.filter(item=>toolNames.has(item.name));
+        softwareGrid.innerHTML=softwareItems.map(renderCard).join('');
+        toolGrid.innerHTML=toolItems.map(renderCard).join('');
+        searchEmpty.classList.toggle('show', filtered.length===0);
+        bindSelects();
+      }
+
+      function setSearchExpanded(expanded){
+        if(!searchShell || !searchInput) return;
+        searchShell.classList.toggle('expanded', expanded);
+        searchToggle.setAttribute('aria-label', expanded ? 'Đóng tìm kiếm' : 'Mở tìm kiếm');
+        if(expanded){
+          setTimeout(()=>searchInput.focus(),120);
+        }else{
+          searchInput.value='';
+          renderLists('');
+        }
+      }
+
+      function init(){
+        const payload = window.NTXV_SOFTWARE_DATA || null;
+        if(payload){
+          allItems=sanitizeItems(getItems(payload));
+          toolNames=new Set(getToolNames(payload).map(name=>cleanBrokenText(name, name)));
+          renderLists();
+          return;
+        }
+        softwareGrid.innerHTML='<div class="search-empty show">Không tải được dữ liệu phần mềm. Hãy kiểm tra file <code>software-data.js</code>.</div>';
+      }
+
+      if(searchInput && searchToggle){
+        searchToggle.addEventListener('click',()=>{
+          const willExpand=!searchShell.classList.contains('expanded');
+          setSearchExpanded(willExpand);
+        });
+        searchInput.addEventListener('input',()=>renderLists(searchInput.value));
+        searchInput.addEventListener('keydown',(event)=>{
+          if(event.key === 'Escape'){
+            setSearchExpanded(false);
+          }
+        });
+        searchInput.addEventListener('blur',()=>{
+          if(!searchInput.value.trim()){
+            setTimeout(()=>{
+              if(document.activeElement !== searchToggle){
+                setSearchExpanded(false);
+              }
+            },120);
+          }
+        });
+      }
+
+      init();
+    }());
+  </script>
+</body>
+</html>
